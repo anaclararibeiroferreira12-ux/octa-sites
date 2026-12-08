@@ -3,554 +3,408 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Octa Sites · Pedidos pelo celular para estabelecimentos de comida</title>
-<meta name="description" content="Sistema de pedidos por aproximação (NFC) e QR code para lanchonetes, pizzarias, padarias, cafés e marmitarias. O pedido sai da mesa e chega direto na cozinha, sem comissão.">
-<meta name="theme-color" content="#FFFFFF">
+<title>OCTA · Sistemas, aplicativos e automações para empresas</title>
+<meta name="description" content="A OCTA desenvolve sistemas sob medida, aplicativos e automações para pequenas e médias empresas: pedidos, agendamento, estoque, orçamentos e compras. Atendimento no Sul de Minas.">
+<meta name="theme-color" content="#0A0612">
 <link rel="canonical" href="https://octasites.com.br/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:site_name" content="Octa Sites">
+<meta property="og:site_name" content="OCTA">
 <meta property="og:url" content="https://octasites.com.br/">
-<meta property="og:title" content="Octa Sites · Transforme seu cardápio em pedidos automáticos">
-<meta property="og:description" content="O cliente pede pelo celular e o pedido chega direto na cozinha. Sem comissão por pedido e com 30 dias grátis para testar.">
-<meta property="og:image" content="https://octasites.com.br/img/og.jpg">
+<meta property="og:title" content="OCTA · A OCTA transforma necessidades em soluções inteligentes">
+<meta property="og:description" content="Sistemas sob medida, aplicativos e automações para pequenas e médias empresas.">
+<meta property="og:image" content="https://octasites.com.br/img/og-octa.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="img/icone.png">
+<link rel="icon" href="/img/icone.png">
+<script>
+/* Links antigos (ex.: octasites.com.br/#planos) eram da página do sistema de pedidos,
+   que agora fica em /solucoes/pedidos/. Quem chegar por eles vai direto para lá. */
+(function(){var h=location.hash,ant=['#como-funciona','#exemplos','#planos','#equipamentos','#contratar','#duvidas','#inicio'];
+if(ant.indexOf(h)>=0) location.replace('/solucoes/pedidos/'+h);})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
+/* =========================================================
+   OCTA · página inicial
+   Cores: roxo profundo, violeta e preto. Letra: Inter.
+   Marca própria: o octógono (8 lados, como os 8 braços do polvo)
+   aparece nos números, nos ícones e no desenho da abertura.
+   ========================================================= */
 :root{
-  --branco:#FFFFFF; --lilas-0:#F6F3FD; --lilas-1:#EDE7FB; --lilas-2:#D9CCF7;
-  --tinta:#1E1533; --tinta-2:#4A3F63; --suave:#6E6585; --linha:#E8E3F1;
-  --roxo:#6D28D9; --roxo-esc:#4C1D95; --roxo-claro:#8B5CF6;
-  --ouro:#C9A227; --ouro-esc:#8A6A0E; --ouro-claro:#FBF3D9;
-  --verde:#16A34A; --verde-txt:#15803D; --verde-claro:#DCFCE7;
-  --raio:20px; --sombra:0 1px 2px rgba(30,21,51,.06),0 8px 24px -12px rgba(30,21,51,.18);
+  --noite:#0A0612; --noite-2:#100A1C; --noite-3:#160E26;
+  --cartao:rgba(255,255,255,.035); --cartao-2:rgba(255,255,255,.06);
+  --linha:rgba(196,181,253,.12); --linha-2:rgba(196,181,253,.22);
+  --texto:#F4F0FB; --texto-2:#BDB2D1; --suave:#8F84A6;
+  --violeta:#8B5CF6; --violeta-claro:#C4B5FD; --roxo:#6D28D9; --roxo-esc:#3B1478;
+  --ouro:#E2BC55; --verde:#4ADE80;
+  --raio:20px;
+  --octo:polygon(29.3% 0,70.7% 0,100% 29.3%,100% 70.7%,70.7% 100%,29.3% 100%,0 70.7%,0 29.3%);
   --f:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:var(--f);color:var(--tinta);background:var(--branco);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--noite)}
+body{font-family:var(--f);color:var(--texto);background:var(--noite);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-:focus-visible{outline:3px solid var(--roxo-claro);outline-offset:2px;border-radius:10px}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:3px;border-radius:10px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.cx{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
-section{padding:64px 0;scroll-margin-top:64px}
-.alt{background:var(--lilas-0)}
-.etq{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--roxo)}
-.etq::before{content:"";width:18px;height:2px;border-radius:2px;background:currentColor}
-h2{font-size:clamp(26px,6.6vw,38px);line-height:1.15;letter-spacing:-.025em;font-weight:800;margin-top:10px}
-.intro{margin-top:12px;color:var(--suave);font-size:16px;max-width:36rem}
-svg.i{width:22px;height:22px;flex:none}
+.cx{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:80px 0;scroll-margin-top:64px;position:relative}
+@media(min-width:900px){section{padding:112px 0}}
+
+/* rótulo de seção com o octógono da marca */
+.etq{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--violeta-claro)}
+.etq::before{content:"";width:10px;height:10px;background:var(--violeta);clip-path:var(--octo);box-shadow:0 0 12px var(--violeta)}
+h1,h2,h3{letter-spacing:-.025em;line-height:1.1}
+h2{font-size:clamp(28px,7vw,46px);font-weight:800;margin-top:14px;max-width:22ch}
+h2 em,h1 em{font-style:normal;background:linear-gradient(100deg,#C4B5FD 0%,#8B5CF6 55%,#A855F7 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro{margin-top:14px;color:var(--texto-2);font-size:17px;max-width:38rem}
 
 /* botões */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:14px;font-weight:700;font-size:16px;transition:transform .15s,background .2s,box-shadow .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:700;font-size:16px;transition:transform .15s,background .2s,box-shadow .2s,border-color .2s}
 .btn:active{transform:scale(.98)}
-.btn-roxo{background:var(--roxo);color:#fff;box-shadow:0 10px 22px -10px rgba(109,40,217,.8)}
-.btn-roxo:hover{background:var(--roxo-esc)}
-.btn-borda{background:#fff;color:var(--roxo-esc);border:1.5px solid var(--lilas-2)}
-.btn-borda:hover{background:var(--lilas-0)}
-.btn-zap{background:var(--verde-txt);color:#fff}
-.btn-zap:hover{background:#12803a}
-.btn svg{width:20px;height:20px}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-luz{background:linear-gradient(135deg,#8B5CF6,#6D28D9);color:#fff;box-shadow:0 0 0 1px rgba(196,181,253,.35) inset,0 14px 34px -12px rgba(139,92,246,.75)}
+.btn-luz:hover{box-shadow:0 0 0 1px rgba(196,181,253,.6) inset,0 18px 40px -10px rgba(139,92,246,.95)}
+.btn-linha{border:1.5px solid var(--linha-2);color:var(--texto);background:rgba(255,255,255,.02)}
+.btn-linha:hover{border-color:var(--violeta-claro);background:rgba(139,92,246,.08)}
+.btn-zap{background:#16A34A;color:#fff}
+.btn-zap:hover{background:#12873D}
+.link-seta{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--violeta-claro);font-size:15px}
+.link-seta svg{width:16px;height:16px;transition:transform .2s}
+.link-seta:hover svg{transform:translateX(3px)}
 
-/* barra */
-.barra{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
-.barra.rolou{border-color:var(--linha)}
-.barra .cx{display:flex;align-items:center;justify-content:space-between;height:64px}
-.marca{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.14em;font-size:15px}
-.marca img{width:40px;height:auto}
-.marca span b{color:var(--roxo)}
-.barra nav{display:none;gap:28px;font-size:14px;font-weight:600;color:var(--tinta-2)}
-.barra nav a:hover{color:var(--roxo)}
-.barra .btn{min-height:40px;padding:0 16px;font-size:14px;border-radius:12px}
-@media(min-width:900px){.barra nav{display:flex}}
+/* selos de situação: o que existe, o que é demonstração, o que está sendo feito */
+.selo{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 11px 4px 9px;white-space:nowrap;border:1px solid}
+.selo::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.selo.disp{color:var(--verde);border-color:rgba(74,222,128,.35);background:rgba(74,222,128,.08)}
+.selo.disp::before{box-shadow:0 0 0 3px rgba(74,222,128,.2)}
+.selo.demo{color:var(--violeta-claro);border-color:rgba(196,181,253,.35);background:rgba(139,92,246,.1)}
+.selo.dev{color:var(--ouro);border-color:rgba(226,188,85,.35);background:rgba(226,188,85,.08)}
+.selo.dev::before{background:none;border:1.5px solid currentColor;width:5px;height:5px}
+.selo.med{color:var(--texto-2);border-color:var(--linha-2);background:rgba(255,255,255,.03)}
+.selo.med::before{border-radius:0;clip-path:var(--octo)}
 
-/* topo */
-.topo{padding:28px 0 56px;background:linear-gradient(180deg,#fff 0%,var(--lilas-0) 100%)}
-.topo .cx{display:grid;gap:36px;align-items:center}
-@media(min-width:900px){.topo{padding:64px 0 80px}.topo .cx{grid-template-columns:1.1fr .9fr}}
-.selo-topo{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--linha);border-radius:999px;padding:6px 12px 6px 6px;font-size:13px;font-weight:600;color:var(--tinta-2);box-shadow:var(--sombra)}
-.selo-topo i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--lilas-1);color:var(--roxo);font-style:normal}
-.selo-topo i svg{width:14px;height:14px}
-h1{margin-top:18px;font-size:clamp(34px,9.4vw,56px);line-height:1.06;letter-spacing:-.035em;font-weight:800}
-h1 em{font-style:normal;color:var(--roxo)}
-.topo p.lead{margin-top:16px;font-size:17px;color:var(--tinta-2);max-width:32rem}
-.topo .acoes{display:grid;gap:12px;margin-top:24px}
-@media(min-width:520px){.topo .acoes{display:flex}}
-.provas{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:22px;font-size:13.5px;font-weight:600;color:var(--tinta-2)}
-.provas span{display:inline-flex;align-items:center;gap:6px}
-.provas svg{width:16px;height:16px;color:var(--verde)}
-.topo-visual{position:relative;display:flex;justify-content:center;padding:8px 0 12px}
-.topo-visual .celular{width:min(250px,64vw);transform:rotate(-3deg)}
-.aviso{position:absolute;display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:10px 14px;box-shadow:0 14px 30px -14px rgba(30,21,51,.45);border:1px solid var(--linha);font-size:13px;line-height:1.3}
-.aviso b{display:block;font-size:13.5px}
-.aviso i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;font-style:normal;flex:none}
-.aviso i svg{width:18px;height:18px}
-.aviso.a1{right:2%;top:16%;animation:flutua 4s ease-in-out infinite}
-.aviso.a1 i{background:var(--lilas-1);color:var(--roxo)}
-.aviso.a2{left:0;bottom:12%;animation:flutua 4s ease-in-out 1.2s infinite}
-.aviso.a2 i{background:var(--verde-claro);color:var(--verde)}
+/* barra do topo */
+.barra{position:sticky;top:0;z-index:40;background:rgba(10,6,18,.72);backdrop-filter:saturate(1.3) blur(14px);-webkit-backdrop-filter:saturate(1.3) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s,background .2s}
+.barra.rolou{border-color:var(--linha);background:rgba(10,6,18,.9)}
+.barra .cx{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.marca{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.24em;font-size:16px}
+.marca img{width:44px;height:auto;filter:drop-shadow(0 0 10px rgba(139,92,246,.45))}
+.nav-pc{display:none;gap:30px;font-size:14.5px;font-weight:600;color:var(--texto-2)}
+.nav-pc a:hover{color:#fff}
+.barra .btn{min-height:42px;padding:0 18px;font-size:14.5px}
+.barra-dir{display:flex;align-items:center;gap:8px}
+.menu-btn{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;border:1px solid var(--linha-2)}
+.menu-btn svg{width:20px;height:20px}
+.menu-cel{display:none;border-top:1px solid var(--linha);padding:8px 20px 16px;background:rgba(10,6,18,.97)}
+.menu-cel.aberto{display:grid}
+.menu-cel a{padding:13px 4px;font-weight:600;border-bottom:1px solid var(--linha);color:var(--texto-2)}
+.menu-cel a:last-child{border-bottom:0}
+@media(min-width:960px){.nav-pc{display:flex}.menu-btn,.menu-cel,.menu-cel.aberto{display:none}}
+.so-pc{display:none}
+@media(min-width:600px){.so-pc{display:inline}.so-cel{display:none}}
+
+/* ---------- abertura ---------- */
+.abertura{padding:44px 0 72px;overflow:hidden;isolation:isolate}
+.abertura::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;z-index:-1;background:radial-gradient(60% 50% at 72% 38%,rgba(109,40,217,.45),transparent 70%),radial-gradient(40% 40% at 10% 0%,rgba(139,92,246,.18),transparent 70%)}
+.abertura::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;background-image:linear-gradient(var(--linha) 1px,transparent 1px),linear-gradient(90deg,var(--linha) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(70% 60% at 60% 40%,#000 0%,transparent 75%);mask-image:radial-gradient(70% 60% at 60% 40%,#000 0%,transparent 75%)}
+.abertura .cx{display:grid;gap:44px;align-items:center}
+@media(min-width:960px){.abertura{padding:72px 0 104px}.abertura .cx{grid-template-columns:1.05fr .95fr;gap:40px}}
+.essencia{display:inline-flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;color:var(--violeta-claro);border:1px solid var(--linha-2);background:rgba(139,92,246,.08);border-radius:999px;padding:7px 14px 7px 8px}
+.essencia i{width:22px;height:22px;display:grid;place-items:center;background:var(--violeta);clip-path:var(--octo)}
+.essencia i::after{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
+h1{margin-top:22px;font-size:clamp(38px,10.4vw,68px);font-weight:800;letter-spacing:-.04em;line-height:1.02}
+.abertura .lead{margin-top:20px;font-size:18px;color:var(--texto-2);max-width:33rem}
+.abertura .lead b{color:var(--texto);font-weight:600}
+.acoes{display:grid;gap:12px;margin-top:30px}
+@media(min-width:520px){.acoes{display:flex;flex-wrap:wrap}}
+.fatos{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;font-size:14px;color:var(--texto-2)}
+.fatos span{display:inline-flex;align-items:center;gap:8px}
+.fatos span::before{content:"";width:6px;height:6px;background:var(--violeta-claro);clip-path:var(--octo)}
+
+/* desenho da abertura: o polvo no centro, ligado às soluções */
+.rede{position:relative;width:min(100%,460px);aspect-ratio:1;margin:0 auto}
+.rede svg.fios{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rede .anel{fill:none;stroke:rgba(196,181,253,.16);stroke-width:1}
+.rede .anel2{fill:none;stroke:rgba(196,181,253,.08);stroke-width:1;stroke-dasharray:2 6}
+.rede .fio{stroke:rgba(196,181,253,.18);stroke-width:1.2;fill:none}
+.rede .fio.on{stroke:rgba(74,222,128,.45)}
+.rede .pulso{stroke:var(--violeta-claro);stroke-width:2.2;stroke-linecap:round;fill:none;stroke-dasharray:10 200;stroke-dashoffset:210;animation:pulso 4.8s cubic-bezier(.45,.05,.4,1) infinite;opacity:.9}
+.rede .pulso.on{stroke:var(--verde)}
+@keyframes pulso{to{stroke-dashoffset:0}}
+.nucleo{position:absolute;left:50%;top:50%;width:34%;aspect-ratio:1;transform:translate(-50%,-50%);display:grid;place-items:center;clip-path:var(--octo);background:radial-gradient(circle at 50% 40%,#2A1450,#120A22 70%)}
+.nucleo-borda{position:absolute;left:50%;top:50%;width:calc(34% + 2px);aspect-ratio:1;transform:translate(-50%,-50%);clip-path:var(--octo);background:linear-gradient(160deg,rgba(196,181,253,.7),rgba(109,40,217,.3) 50%,rgba(196,181,253,.4))}
+.nucleo img{width:78%;filter:drop-shadow(0 0 16px rgba(139,92,246,.7));animation:respira 6s ease-in-out infinite}
+@keyframes respira{50%{transform:translateY(-3px) scale(1.03)}}
+.halo{position:absolute;left:50%;top:50%;width:60%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.35),transparent 65%);filter:blur(10px)}
+.no{position:absolute;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;color:var(--texto-2);background:rgba(16,10,28,.92);border:1px dashed rgba(196,181,253,.3)}
+.no i{width:7px;height:7px;border-radius:50%;border:1.5px solid var(--ouro);flex:none}
+.no.on{color:#fff;border:1px solid rgba(74,222,128,.55);background:rgba(20,40,28,.9);box-shadow:0 0 24px -4px rgba(74,222,128,.5)}
+.no.on i{border:0;background:var(--verde);box-shadow:0 0 0 3px rgba(74,222,128,.25)}
+.no.med{border-style:solid}
+.no.med i{border-color:var(--violeta-claro);border-radius:0;clip-path:var(--octo);background:var(--violeta-claro)}
+@media(max-width:420px){.no{font-size:11px;padding:6px 9px;gap:5px}}
+.rede-leg{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:12.5px;color:var(--suave)}
+.rede-leg span{display:inline-flex;align-items:center;gap:7px}
+.rede-leg i{width:8px;height:8px;border-radius:50%}
+.rede-leg .l1{background:var(--verde)}
+.rede-leg .l2{border:1.5px solid var(--ouro)}
+.rede-leg .l3{background:var(--violeta-claro);border-radius:0;clip-path:var(--octo)}
+
+/* ---------- dores ---------- */
+.dores{padding:56px 0;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);background:var(--noite-2)}
+.dores .cx{display:grid;gap:26px}
+@media(min-width:960px){.dores .cx{grid-template-columns:.8fr 1.2fr;align-items:center;gap:48px}}
+.dores h2{font-size:clamp(24px,5.6vw,32px);margin-top:10px}
+.dores-lista{display:flex;flex-wrap:wrap;gap:10px}
+.dor{position:relative;display:inline-flex;align-items:center;padding:9px 14px;border-radius:12px;background:var(--cartao);border:1px solid var(--linha);color:var(--texto-2);font-size:15px;font-weight:500}
+.dor::after{content:"";position:absolute;left:12px;right:12px;top:50%;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--violeta),var(--violeta-claro));transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.6,.1,.3,1)}
+.dores.on .dor::after{transform:scaleX(1)}
+.dores.on .dor{color:var(--suave)}
+.dor:nth-child(2)::after{transition-delay:.15s}.dor:nth-child(3)::after{transition-delay:.3s}.dor:nth-child(4)::after{transition-delay:.45s}.dor:nth-child(5)::after{transition-delay:.6s}.dor:nth-child(6)::after{transition-delay:.75s}
+.dores-fim{flex-basis:100%;margin-top:8px;font-size:15.5px;color:var(--texto)}
+.dores-fim b{color:var(--violeta-claro)}
+
+/* ---------- para quem ---------- */
+.segmentos{display:grid;gap:18px;margin-top:40px}
+@media(min-width:900px){.segmentos{grid-template-columns:1fr 1fr;gap:22px}}
+.seg{position:relative;border-radius:24px;padding:28px 24px 26px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--linha);overflow:hidden;display:flex;flex-direction:column}
+@media(min-width:900px){.seg{padding:36px 34px 32px}}
+.seg::before{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;clip-path:var(--octo);background:radial-gradient(circle,rgba(139,92,246,.22),transparent 70%)}
+.seg-num{font-size:13px;font-weight:700;color:var(--suave);letter-spacing:.12em}
+.seg h3{font-size:clamp(24px,5.6vw,30px);font-weight:800;margin-top:8px}
+.seg > p{margin-top:10px;color:var(--texto-2);max-width:30rem}
+.seg-itens{list-style:none;display:grid;gap:12px;margin:24px 0 26px}
+.seg-itens li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;padding:14px;border-radius:16px;background:rgba(10,6,18,.55);border:1px solid var(--linha)}
+.seg-itens b{display:block;font-size:15.5px}
+.seg-itens div > span{display:block;font-size:14.5px;color:var(--texto-2);margin-top:2px}
+.ic{display:grid;place-items:center;width:44px;height:44px;clip-path:var(--octo);background:linear-gradient(150deg,rgba(139,92,246,.4),rgba(59,20,120,.5));color:var(--violeta-claro)}
+.ic svg{width:21px;height:21px}
+.seg .acoes-seg{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px 22px}
+
+/* ---------- soluções ---------- */
+#solucoes{background:linear-gradient(180deg,var(--noite) 0%,var(--noite-2) 100%)}
+.sol-topo{display:grid;gap:22px}
+@media(min-width:960px){.sol-topo{grid-template-columns:1fr auto;align-items:end}}
+.legenda{display:grid;gap:10px;font-size:13.5px;color:var(--texto-2);padding:16px 18px;border-radius:16px;border:1px solid var(--linha);background:var(--cartao)}
+.legenda div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.abas{display:flex;gap:8px;margin:36px -20px 0;padding:0 20px 4px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+.abas{scroll-padding-inline:20px}
+.abas::-webkit-scrollbar{display:none}
+@media(min-width:960px){.abas{flex-wrap:wrap;margin:40px 0 0;padding:0;overflow:visible}}
+.aba{flex:none;scroll-snap-align:start;display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--linha-2);color:var(--texto-2);font-weight:600;font-size:15px;transition:background .2s,color .2s,border-color .2s}
+.aba:hover{color:#fff;border-color:var(--violeta-claro)}
+.aba[aria-selected="true"]{color:#fff;background:linear-gradient(135deg,rgba(139,92,246,.5),rgba(109,40,217,.5));border-color:rgba(196,181,253,.6)}
+.aba .pt{width:7px;height:7px;border-radius:50%;border:1.5px solid var(--ouro)}
+.aba .pt.disp{border:0;background:var(--verde)}
+.aba .pt.med{border:0;border-radius:0;clip-path:var(--octo);background:var(--violeta-claro)}
+.painel{margin-top:22px;border-radius:28px;border:1px solid var(--linha);background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015) 60%);padding:26px 22px;display:grid;gap:30px;animation:entra .45s ease}
+.painel[hidden]{display:none}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}}
+@media(min-width:960px){.painel{grid-template-columns:1fr 1fr;gap:48px;padding:44px;align-items:center}}
+.painel h3{font-size:clamp(26px,6vw,36px);font-weight:800;margin-top:14px}
+.painel .resumo{margin-top:10px;color:var(--texto-2);font-size:16.5px}
+.problema{margin-top:22px;padding:14px 16px;border-left:3px solid var(--ouro);background:rgba(226,188,85,.06);border-radius:0 12px 12px 0;font-size:15px;color:var(--texto-2)}
+.problema b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ouro);margin-bottom:4px}
+.ganhos{list-style:none;display:grid;gap:12px;margin-top:22px}
+.ganhos li{display:grid;grid-template-columns:22px 1fr;gap:12px;font-size:15.5px}
+.ganhos li::before{content:"";width:16px;height:16px;margin-top:3px;clip-path:var(--octo);background:linear-gradient(135deg,var(--violeta-claro),var(--violeta))}
+.ganhos b{font-weight:600}
+.painel-acoes{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:28px}
+.painel .nota{margin-top:14px;font-size:13.5px;color:var(--suave)}
+
+/* telinhas ilustrativas de cada solução */
+.tela-app{position:relative;border-radius:20px;background:#0E0919;border:1px solid var(--linha-2);box-shadow:0 30px 60px -30px rgba(0,0,0,.8),0 0 0 6px rgba(139,92,246,.06);overflow:hidden;font-size:13.5px}
+.tela-app .tp{display:flex;align-items:center;gap:6px;padding:12px 14px;border-bottom:1px solid var(--linha);font-size:12px;color:var(--suave);font-weight:600}
+.tela-app .tp i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.12)}
+.tela-app .tp span{margin-left:8px;flex:1}
+.tela-app .tp em{font-style:normal;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--linha-2);border-radius:999px;padding:2px 8px}
+.tela-app .cp{padding:16px}
+.mini-t{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin-bottom:10px;display:flex;justify-content:space-between}
+/* pedidos */
+.colunas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.col{background:rgba(255,255,255,.03);border-radius:12px;padding:8px;min-height:180px}
+.col > b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--suave);margin:2px 2px 8px}
+.ped{background:#1A1230;border:1px solid var(--linha);border-radius:10px;padding:8px;margin-bottom:6px;font-size:11.5px;line-height:1.35}
+.ped b{display:block;font-size:12px;color:#fff}
+.ped.novo{border-color:rgba(74,222,128,.5);box-shadow:0 0 16px -6px rgba(74,222,128,.6);animation:chega 3.6s ease-in-out infinite}
+@keyframes chega{0%,10%{opacity:0;transform:translateY(-8px)}18%,100%{opacity:1;transform:none}}
+.ped.pronto{opacity:.65}
+@media(max-width:519px){.colunas{grid-template-columns:1fr 1fr}.col:last-child{display:none}.col{min-height:0}}
+/* agenda */
+.dia{display:grid;gap:6px}
+.hora{display:grid;grid-template-columns:48px 1fr;gap:10px;align-items:center}
+.hora > span{font-size:12px;color:var(--suave);font-variant-numeric:tabular-nums}
+.slot{border-radius:10px;padding:9px 11px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px}
+.slot.oc{background:linear-gradient(90deg,rgba(139,92,246,.28),rgba(139,92,246,.12));border:1px solid rgba(196,181,253,.3)}
+.slot.livre{border:1px dashed var(--linha-2);color:var(--suave)}
+.slot small{font-size:11px;color:var(--verde);white-space:nowrap}
+.slot small.lem{color:var(--ouro)}
+.dias-sem{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:12px;text-align:center;font-size:11px;color:var(--suave)}
+.dias-sem b{display:block;font-size:14px;color:var(--texto)}
+.dias-sem div{padding:6px 0;border-radius:10px}
+.dias-sem .hoje{background:var(--violeta);color:#fff}.dias-sem .hoje b{color:#fff}
+/* estoque */
+.item-est{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--linha)}
+.item-est:last-child{border-bottom:0}
+.item-est span{font-size:12px;color:var(--suave)}
+.barra-est{grid-column:1 / -1;height:6px;border-radius:6px;background:rgba(255,255,255,.06);overflow:hidden}
+.barra-est i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--violeta),var(--violeta-claro))}
+.item-est.baixo .barra-est i{background:linear-gradient(90deg,#F59E0B,var(--ouro))}
+.alerta{display:flex;gap:10px;align-items:center;margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(226,188,85,.1);border:1px solid rgba(226,188,85,.35);font-size:12.5px}
+.alerta svg{width:18px;height:18px;color:var(--ouro);flex:none}
+/* orçamento */
+.orc-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+.orc-cab b{font-size:15px}
+.orc-cab span{display:block;font-size:12px;color:var(--suave)}
+.linha-orc{display:grid;grid-template-columns:1fr auto;gap:10px;padding:8px 0;border-bottom:1px dashed var(--linha-2);font-size:13px}
+.linha-orc span{color:var(--suave)}
+.total{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:13px;color:var(--texto-2)}
+.total b{font-size:22px;color:#fff;letter-spacing:-.02em}
+.botao-fake{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;border-radius:999px;background:linear-gradient(135deg,#8B5CF6,#6D28D9);font-weight:700;font-size:13px}
+/* compras */
+.compra{display:grid;grid-template-columns:20px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--linha);font-size:13px}
+.compra:last-of-type{border-bottom:0}
+.compra .ck{width:18px;height:18px;border-radius:6px;border:1.5px solid var(--violeta-claro);display:grid;place-items:center}
+.compra .ck.ok{background:var(--violeta);border-color:var(--violeta)}
+.compra .ck svg{width:12px;height:12px}
+.compra div > span{font-size:11.5px;color:var(--suave);display:block}
+.compra em{font-style:normal;font-size:12px;color:var(--violeta-claro);font-weight:600}
+/* sob medida */
+.modulos{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative}
+.mod{padding:14px;border-radius:14px;border:1px solid var(--linha-2);background:rgba(139,92,246,.08);font-size:13px}
+.mod b{display:block;font-size:14px;margin-top:6px}
+.mod .ic{width:34px;height:34px}
+.mod .ic svg{width:17px;height:17px}
+.mod.nova{border-style:dashed;background:transparent;color:var(--texto-2);display:grid;place-items:center;text-align:center;grid-column:1 / -1}
+.liga{grid-column:1 / -1;display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--texto-2)}
+.liga::before,.liga::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--violeta-claro),transparent)}
+
+/* ---------- como trabalhamos ---------- */
+.etapas{list-style:none;display:grid;gap:16px;margin-top:44px;counter-reset:e}
+@media(min-width:760px){.etapas{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1040px){.etapas{grid-template-columns:repeat(4,1fr);gap:18px}}
+.etapa{position:relative;padding:24px 22px;border-radius:22px;background:var(--cartao);border:1px solid var(--linha)}
+.etapa .n{display:grid;place-items:center;width:52px;height:52px;clip-path:var(--octo);background:linear-gradient(150deg,var(--violeta),var(--roxo-esc));font-weight:800;font-size:18px}
+.etapa h3{font-size:20px;font-weight:700;margin-top:18px}
+.etapa p{margin-top:8px;color:var(--texto-2);font-size:15px}
+@media(max-width:759px){.etapa{display:grid;grid-template-columns:52px 1fr;column-gap:16px;padding:20px}.etapa .n{grid-row:span 2}.etapa h3{margin-top:2px}.etapa p{margin-top:4px}}
+@media(min-width:1040px){.etapa:not(:last-child)::after{content:"";position:absolute;top:49px;left:84px;right:-18px;height:1px;background:linear-gradient(90deg,var(--violeta-claro),transparent)}}
+.promessa{margin-top:22px;display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border-radius:18px;border:1px solid rgba(196,181,253,.25);background:rgba(139,92,246,.08);font-size:15.5px;color:var(--texto-2)}
+.promessa b{color:var(--texto)}
+.promessa .ic{width:40px;height:40px;flex:none}
+
+/* ---------- demonstrações ---------- */
+#demonstracoes{background:var(--noite-2);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.demo-grande{margin-top:40px;display:grid;gap:30px;border-radius:28px;padding:26px 22px;background:radial-gradient(80% 90% at 85% 20%,rgba(109,40,217,.35),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--linha-2);overflow:hidden}
+@media(min-width:900px){.demo-grande{grid-template-columns:1.1fr .9fr;padding:48px;align-items:center;gap:40px}}
+.demo-grande h3{font-size:clamp(26px,6vw,36px);font-weight:800;margin-top:14px}
+.demo-grande h3 small{display:block;font-size:15px;font-weight:600;letter-spacing:0;color:var(--suave);margin-top:6px}
+.demo-grande p{margin-top:12px;color:var(--texto-2)}
+.demo-passos{list-style:none;display:grid;gap:10px;margin-top:20px;counter-reset:d}
+.demo-passos li{counter-increment:d;display:grid;grid-template-columns:28px 1fr;gap:12px;font-size:15px}
+.demo-passos li::before{content:counter(d);display:grid;place-items:center;width:26px;height:26px;clip-path:var(--octo);background:rgba(196,181,253,.18);color:var(--violeta-claro);font-weight:800;font-size:13px}
+.demo-visual{position:relative;display:flex;justify-content:center;padding:6px 0}
+.cel{position:relative;width:min(250px,64vw);aspect-ratio:9/19.5;border-radius:42px;padding:9px;background:linear-gradient(145deg,#2E2442,#0D0817 60%,#251B38);box-shadow:inset 0 0 0 1.5px #4C3F66,0 40px 70px -30px rgba(109,40,217,.8),0 0 0 1px rgba(196,181,253,.12);transform:rotate(-3deg)}
+.cel .tela{height:100%;border-radius:34px;overflow:hidden;background:#0E0B09}
+.cel img{width:100%;height:100%;object-fit:cover;object-position:top}
+.cel .ilha{position:absolute;left:50%;top:18px;transform:translateX(-50%);width:30%;height:22px;border-radius:20px;background:#000;z-index:2}
+.cel-etq{position:absolute;right:max(0px,calc(50% - 190px));bottom:16%;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(16,10,28,.95);border:1px solid rgba(74,222,128,.4);font-size:13px;box-shadow:0 18px 30px -16px rgba(0,0,0,.9);animation:flutua 4.5s ease-in-out infinite}
+.cel-etq b{display:block;font-size:13.5px}
+.cel-etq span{color:var(--suave);font-size:12px}
+.cel-etq i{width:10px;height:10px;border-radius:50%;background:var(--verde);box-shadow:0 0 0 4px rgba(74,222,128,.2)}
 @keyframes flutua{50%{transform:translateY(-6px)}}
-@media(min-width:900px){.aviso.a1{right:-2%}.aviso.a2{left:4%}}
-/* topo: curta-metragem (tag NFC -> cardapio -> pedido -> cozinha), ciclo de 16s */
-.topo-visual{flex-direction:column;align-items:center;gap:18px}
-.hist-qr,.hist-coz{position:absolute;inset:9px;border-radius:36px;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;text-align:center;overflow:hidden}
-.hist-qr{background:linear-gradient(160deg,#3B3345,#17141C);animation:hist-qr 16s ease-in-out infinite}
-.hist-qr .mesa{position:relative;background:#fff;color:#1E1533;border-radius:18px;padding:16px 12px 12px;width:62%;box-shadow:0 18px 30px -14px rgba(0,0,0,.7);display:flex;flex-direction:column;align-items:center;gap:6px;animation:hist-perto 16s ease-out infinite}
-.hist-qr .mesa .ico{position:relative;display:block;width:46%}
-.hist-qr .mesa .nfc{position:relative;display:block;width:100%;height:auto;color:var(--roxo);z-index:1}
-.hist-qr .mesa em{font-style:normal;font-size:11.5px;font-weight:700;line-height:1.2}
-.hist-qr .mesa b{display:block;font-size:13px;letter-spacing:.14em}
-.hist-qr .mini-qr{position:absolute;right:8px;bottom:8px;font-size:8px;font-weight:800;border:1.5px solid #1E1533;border-radius:4px;padding:2px 3px;opacity:.6}
-.hist-qr .ondas{position:absolute;left:50%;top:50%;width:0;height:0}
-.hist-qr .ondas i{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;border:3px solid var(--roxo-claro);opacity:0;animation:hist-onda 1.6s ease-out infinite}
-.hist-qr .ondas i:nth-child(2){animation-delay:.5s}.hist-qr .ondas i:nth-child(3){animation-delay:1s}
-.hist-qr small{position:absolute;bottom:9%;left:8%;right:8%;font-size:12.5px;line-height:1.35}
-.hist-qr .link{position:absolute;top:7%;left:10%;right:10%;background:#fff;color:#1E1533;border-radius:12px;padding:8px 10px;font-size:11.5px;font-weight:700;box-shadow:0 10px 20px -10px rgba(0,0,0,.7);opacity:0;animation:hist-link 16s ease-out infinite}
-@keyframes hist-onda{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(1.6)}}
-@keyframes hist-perto{0%{transform:scale(.62) translateY(30px) rotate(-4deg)}9%,100%{transform:scale(1) rotate(2deg)}}
-@keyframes hist-qr{0%,19%{opacity:1;transform:none}23%,97%{opacity:0;transform:scale(1.08)}100%{opacity:1;transform:none}}
-@keyframes hist-link{0%,10%{opacity:0;transform:translateY(-12px)}13%,100%{opacity:1;transform:none}}
-.hist-toque{position:absolute;width:44px;height:44px;border-radius:50%;z-index:4;border:3px solid #fff;background:rgba(255,255,255,.4);box-shadow:0 0 0 2px rgba(30,21,51,.25);opacity:0}
-.hist-toque.t1{left:calc(9px + 21% - 22px);bottom:calc(9px + 26% - 22px);animation:hist-t1 16s ease-out infinite}
-.hist-toque.t2{right:20%;bottom:12.5%;animation:hist-t2 16s ease-out infinite}
-@keyframes hist-t1{0%,28%{opacity:0;transform:scale(.5)}31%,33%{opacity:1;transform:scale(1)}37%,100%{opacity:0;transform:scale(1.7)}}
-@keyframes hist-t2{0%,47%{opacity:0;transform:scale(.5)}50%,52%{opacity:1;transform:scale(1)}56%,100%{opacity:0;transform:scale(1.7)}}
-.hist-sacola{position:absolute;left:8%;right:8%;bottom:12%;z-index:2;display:flex;align-items:center;gap:8px;background:#F3EDE4;color:#0E0B09;border-radius:999px;padding:9px 9px 9px 18px;font-size:12px;line-height:1.2;box-shadow:0 14px 24px -10px rgba(0,0,0,.9);opacity:0;animation:hist-sac 16s ease-in-out infinite}
-.hist-sacola b{display:block;font-size:13px}
-.hist-sacola span{flex:1;text-align:left}
-.hist-sacola em{font-style:normal;font-weight:800;background:#CF9659;color:#2A1A0C;border-radius:999px;padding:7px 9px;font-size:11.5px;white-space:nowrap}
-@keyframes hist-sac{0%,34%{opacity:0;transform:translateY(20px)}38%,54%{opacity:1;transform:none}57%,100%{opacity:0;transform:scale(.96)}}
-.hist-ok{position:absolute;left:9%;right:9%;bottom:12%;z-index:2;display:flex;align-items:center;gap:8px;justify-content:center;background:#16A34A;color:#fff;font-weight:700;font-size:13px;border-radius:14px;padding:12px 10px;box-shadow:0 12px 22px -10px rgba(22,163,74,.9);opacity:0;animation:hist-ok 16s ease-in-out infinite}
-.hist-ok svg{width:16px;height:16px;flex:none}
-@keyframes hist-ok{0%,55%{opacity:0;transform:translateY(14px)}58%,66%{opacity:1;transform:none}69%,100%{opacity:0;transform:translateY(-8px)}}
-.hist-coz{justify-content:flex-start;padding:22% 9% 0;gap:10px;background:linear-gradient(170deg,#211B3A,#120E22);opacity:0;animation:hist-coz 16s ease-in-out infinite}
-.hist-coz > b{font-size:11px;letter-spacing:.16em;opacity:.75}
-.hist-coz .card{width:100%;background:#fff;color:#1E1533;border-radius:14px;padding:10px 12px;text-align:left;font-size:11.5px;line-height:1.35;border:2px solid var(--roxo-claro);animation:hist-card 16s ease-out infinite}
-.hist-coz .card b{display:flex;align-items:center;gap:6px;font-size:13px}
-.hist-coz .card b i{font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.06em;background:var(--roxo);color:#fff;border-radius:6px;padding:2px 6px}
-.hist-coz .imp{position:relative;width:86%;margin-top:6px}
-.hist-coz .imp::before{content:"";display:block;height:26px;border-radius:10px;background:linear-gradient(#3A3644,#1B1822);box-shadow:inset 0 -9px 0 -6px #0B0A0E}
-.hist-coz .papel{margin:-6px auto 0;width:78%;background:#fff;color:#111;font:700 9.5px/1.5 ui-monospace,Menlo,Consolas,monospace;text-align:left;padding:8px 9px 10px;border-radius:0 0 4px 4px;transform-origin:top;animation:hist-papel 16s ease-out infinite}
-.hist-coz .papel b{display:block;text-align:center;font-size:12px;border-bottom:1px dashed #999;margin-bottom:4px;padding-bottom:3px}
-@keyframes hist-coz{0%,68%{opacity:0;transform:translateX(30px)}71%,96%{opacity:1;transform:none}100%{opacity:0}}
-@keyframes hist-card{0%,72%{opacity:0;transform:translateY(-14px)}76%,100%{opacity:1;transform:none}}
-@keyframes hist-papel{0%,78%{clip-path:inset(0 0 100% 0)}90%,100%{clip-path:inset(0 0 0 0)}}
-.aviso.a1{display:none}
-.aviso.a2{animation:hist-a2 16s ease-in-out infinite}
-@keyframes hist-a1{0%,73%{opacity:0;transform:translateY(10px) scale(.94)}77%,96%{opacity:1;transform:none}100%{opacity:0}}
-@keyframes hist-a2{0%,86%{opacity:0;transform:translateY(10px) scale(.94)}90%,96%{opacity:1;transform:none}100%{opacity:0}}
-.aviso.a2{bottom:130px}@media(min-width:900px){.aviso.a2{bottom:120px}}
-.hist-passos{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;list-style:none;padding:0;margin:0}
-.hist-passos li{display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:13px;font-weight:700;color:var(--tinta-2);background:#fff;border:1.5px solid var(--linha);border-radius:999px;padding:7px 12px 7px 7px}
-.hist-passos li i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--lilas-1);color:var(--roxo);font-style:normal;font-size:12px}
-.hist-passos li:nth-child(1){animation:hist-p1 16s linear infinite}
-.hist-passos li:nth-child(2){animation:hist-p2 16s linear infinite}
-.hist-passos li:nth-child(3){animation:hist-p3 16s linear infinite}
-@keyframes hist-p1{0%,20%{background:var(--roxo);border-color:var(--roxo);color:#fff}23%,100%{background:#fff;border-color:var(--linha);color:var(--tinta-2)}}
-@keyframes hist-p2{0%,20%,69%,100%{background:#fff;border-color:var(--linha);color:var(--tinta-2)}23%,66%{background:var(--roxo);border-color:var(--roxo);color:#fff}}
-@keyframes hist-p3{0%,66%{background:#fff;border-color:var(--linha);color:var(--tinta-2)}69%,100%{background:var(--roxo);border-color:var(--roxo);color:#fff}}
-@media(prefers-reduced-motion:reduce){.hist-qr,.hist-coz,.hist-toque,.hist-ok,.hist-sacola{display:none}.aviso.a1{display:flex}.aviso.a2,.hist-passos li{animation:none}}
+.proximas{display:grid;gap:14px;margin-top:18px}
+@media(min-width:760px){.proximas{grid-template-columns:repeat(3,1fr)}}
+.prox{border-radius:20px;border:1px dashed var(--linha-2);padding:20px;display:flex;flex-direction:column;gap:10px}
+.prox h4{font-size:17px;font-weight:700}
+.prox p{font-size:14.5px;color:var(--texto-2)}
+.prox a{margin-top:auto}
 
+/* ---------- sobre ---------- */
+.sobre-frase{font-size:clamp(30px,7.4vw,58px);font-weight:800;letter-spacing:-.035em;line-height:1.06;max-width:18ch;margin-top:16px}
+.sobre-grade{display:grid;gap:16px;margin-top:44px}
+@media(min-width:900px){.sobre-grade{grid-template-columns:repeat(3,1fr);gap:18px}}
+.valor{padding:24px 22px;border-radius:22px;background:var(--cartao);border:1px solid var(--linha)}
+.valor b{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--violeta-claro)}
+.valor h3{font-size:20px;font-weight:700;margin-top:10px}
+.valor p{margin-top:8px;color:var(--texto-2);font-size:15px}
+.polvo-nota{margin-top:18px;display:grid;gap:18px;align-items:center;padding:24px 22px;border-radius:22px;border:1px solid var(--linha);background:linear-gradient(120deg,rgba(109,40,217,.18),transparent 60%)}
+@media(min-width:760px){.polvo-nota{grid-template-columns:140px 1fr;padding:28px 32px}}
+.polvo-nota img{width:120px;filter:drop-shadow(0 0 18px rgba(139,92,246,.6))}
+.polvo-nota p{color:var(--texto-2);font-size:16px}
+.polvo-nota p b{color:var(--texto)}
 
-/* Mineiro Burger com visual escuro (v24) */
-.celular .tela{background:#0E0B09}
-.celular .status{background:#0E0B09;color:#F3EDE4}
-.celular .status [fill="#111"]{fill:#F3EDE4}
-.celular .status [stroke="#111"]{stroke:#F3EDE4}
-
-/* celular realista */
-.celular{position:relative;aspect-ratio:9/19.5;border-radius:44px;padding:9px;background:linear-gradient(145deg,#2A2633,#0E0C12 60%,#24202C);box-shadow:inset 0 0 0 1.5px #4A4555,inset 0 0 0 3px #0B0A0E,0 24px 40px -18px rgba(30,21,51,.55)}
-.celular::before{content:"";position:absolute;right:-3px;top:26%;width:3px;height:16%;border-radius:0 3px 3px 0;background:#1F1C25}
-.celular::after{content:"";position:absolute;left:-3px;top:20%;width:3px;height:8%;border-radius:3px 0 0 3px;background:#1F1C25;box-shadow:0 52px 0 #1F1C25}
-.tela{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#FBF8F3;display:flex;flex-direction:column}
-.tela img{flex:1;min-height:0;width:100%;object-fit:cover;object-position:top}
-.status{flex:none;height:34px;display:flex;align-items:center;justify-content:space-between;padding:4px 20px 0 24px;font:600 11px/1 var(--f);color:#111;background:#FBF8F3}
-.status span{display:flex;gap:4px;align-items:center}
-.status svg{height:9px;width:auto}
-.ilha{position:absolute;z-index:2;top:9px;left:50%;transform:translateX(-50%);width:30%;height:22px;border-radius:999px;background:#000}
-
-/* como funciona */
-.passos{display:grid;gap:14px;margin-top:28px;counter-reset:p}
-@media(min-width:720px){.passos{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:1000px){.passos{grid-template-columns:repeat(4,1fr)}}
-.passo{position:relative;background:#fff;border:1px solid var(--linha);border-radius:var(--raio);padding:20px;box-shadow:var(--sombra)}
-.passo .n{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--lilas-1);color:var(--roxo);margin-bottom:14px}
-.passo .n svg{width:22px;height:22px}
-.passo h3{font-size:17px;font-weight:700;letter-spacing:-.01em}
-.passo h3::before{counter-increment:p;content:counter(p) ". ";color:var(--roxo)}
-.passo p{margin-top:6px;font-size:14.5px;color:var(--suave)}
-.passo small{display:inline-block;margin-top:10px;font-size:12px;font-weight:600;color:var(--roxo-esc);background:var(--lilas-0);border-radius:8px;padding:3px 8px}
-.nota-delivery{margin-top:16px;display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px dashed var(--lilas-2);border-radius:16px;padding:14px 16px;font-size:14.5px;color:var(--tinta-2)}
-.nota-delivery svg{color:var(--roxo);margin-top:2px}
-
-/* vantagens */
-.vant{display:grid;gap:12px;margin-top:28px}
-@media(min-width:720px){.vant{grid-template-columns:repeat(2,1fr)}}
-.v{display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:var(--raio);background:var(--lilas-0)}
-.alt .v{background:#fff;border:1px solid var(--linha)}
-.v .ic{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--roxo);color:#fff;flex:none}
-.v .ic svg{width:20px;height:20px}
-.v h3{font-size:16px;font-weight:700}
-.v p{font-size:14.5px;color:var(--suave);margin-top:4px}
-.so-max{display:inline-block;vertical-align:2px;margin-left:4px;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:2px 7px;background:var(--ouro-claro);color:var(--ouro-esc);border:1px solid #EBD898}
-
-/* carrossel de demonstrações */
-.demo-aviso{display:flex;align-items:flex-start;gap:10px;margin-top:18px;background:var(--ouro-claro);border:1px solid #EBD898;border-radius:14px;padding:12px 14px;font-size:14px;color:#5A4507}
-.demo-aviso svg{color:var(--ouro-esc);margin-top:1px}
-.trilho{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 20px 18px;margin:0 -20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.trilho::-webkit-scrollbar{display:none}
-.trilho{justify-content:center}.trilho .demo{width:min(260px,70vw)}
-.demo{flex:0 0 auto;width:min(230px,62vw);scroll-snap-align:center;text-align:center}
-.demo button{display:block;width:100%;border-radius:44px;transition:transform .25s}
-.demo button:hover{transform:translateY(-4px)}
-.demo .tocar{position:absolute;z-index:3;left:50%;bottom:22px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;background:rgba(30,21,51,.86);color:#fff;font-size:12.5px;font-weight:700;border-radius:999px;padding:8px 14px;backdrop-filter:blur(6px)}
-.demo .tocar svg{width:14px;height:14px}
-.demo h3{margin-top:14px;font-size:16px;font-weight:700}
-.demo p{font-size:13.5px;color:var(--suave);margin-top:2px}
-.demo .plano-tag{display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.08em;border-radius:6px;padding:3px 8px;background:var(--ouro-claro);color:var(--ouro-esc);border:1px solid #EBD898}
-.demo .plano-tag.pro{background:#fff;color:var(--tinta-2);border-color:var(--lilas-2)}
-.demo .plano-tag.prem{background:var(--roxo);color:#fff;border-color:var(--roxo)}
-.demo .plano-tag.dl{background:var(--lilas-1);color:var(--roxo-esc);border-color:var(--lilas-2)}
-.pontos{display:flex;justify-content:center;gap:6px}
-.pontos i{width:7px;height:7px;border-radius:50%;background:var(--lilas-2);transition:all .2s}
-.pontos i.on{width:20px;border-radius:4px;background:var(--roxo)}
-@media(min-width:1000px){.trilho{justify-content:center;overflow:visible}.pontos{display:none}}
-
-/* janela da demonstração */
-.janela{position:fixed;inset:0;z-index:80;display:none;flex-direction:column;background:#120E1C}
-.janela.aberta{display:flex}
-.janela-topo{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top));background:#120E1C;color:#fff}
-.janela-topo span{font-size:13px;font-weight:600;color:#D9CCF7}
-.janela-topo button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:12px;background:rgba(255,255,255,.1);font-size:14px;font-weight:700;color:#fff}
-.janela iframe{flex:1;width:100%;border:0;background:#fff}
-@media(min-width:700px){.janela iframe{width:420px;margin:0 auto 16px;border-radius:28px}}
-
-/* planos */
-.garantia-selo{display:flex;align-items:center;gap:12px;margin-top:20px;background:var(--verde-claro);border:1px solid #A7E5BC;border-radius:16px;padding:12px 14px;color:#14532D;font-size:14px}
-.garantia-selo b{display:block;font-size:15px}
-.garantia-selo .sel{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--verde-txt);color:#fff;flex:none;font-weight:800;font-size:13px;line-height:1;text-align:center}
-.ciclo{display:inline-flex;margin-top:22px;padding:4px;border-radius:14px;background:var(--lilas-1)}
-.ciclo button{min-height:40px;padding:0 16px;border-radius:10px;font-size:14px;font-weight:700;color:var(--tinta-2)}
-.ciclo button[aria-pressed="true"]{background:#fff;color:var(--roxo-esc);box-shadow:var(--sombra)}
-.ciclo small{font-size:11px;font-weight:800;color:#166534;margin-left:4px}
-.planos{display:grid;gap:18px;margin-top:22px}
-.todos-planos{margin-top:18px;display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--lilas-2);border-radius:16px;padding:14px 16px;font-size:14.5px;color:var(--tinta-2)}
-.todos-planos svg{width:22px;height:22px;color:var(--roxo);flex:none;margin-top:1px}
-.todos-planos b{color:var(--tinta)}
-@media(min-width:700px){.planos{grid-template-columns:repeat(2,1fr);align-items:start}}
-.plano.dl h3{color:var(--tinta)}
-.dl .fita{background:var(--tinta)}
-.plano{position:relative;background:#fff;border:1.5px solid var(--linha);border-radius:24px;padding:24px 20px;box-shadow:var(--sombra)}
-.plano.prem{border-color:var(--roxo);box-shadow:0 18px 40px -20px rgba(109,40,217,.55)}
-.plano.max{border-color:var(--ouro);background:linear-gradient(180deg,#FFFDF6,#fff 40%)}
-.fita{position:absolute;top:-13px;left:20px;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 12px;background:var(--roxo);color:#fff}
-.max .fita{background:linear-gradient(90deg,#B8901C,#E3C25A);color:#3A2B03}
-.plano h3{font-size:22px;font-weight:800;letter-spacing:.02em}
-.prem h3{color:var(--roxo)}
-.max h3{color:var(--ouro-esc)}
-.para{margin-top:4px;font-size:14px;color:var(--suave)}
-.resultado{text-align:left;margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--lilas-0);font-size:14.5px;font-weight:600;line-height:1.4;color:var(--tinta)}
-.max .resultado{background:#FBF3D9}
-.preco{margin-top:16px;display:flex;align-items:baseline;gap:4px;flex-wrap:wrap}
-.preco b{font-size:36px;font-weight:800;letter-spacing:-.03em}
-.preco span{font-size:14px;color:var(--suave)}
-.dia{margin-top:2px;font-size:13px;font-weight:600;color:var(--verde-txt)}
-.destaques{list-style:none;margin-top:18px;display:grid;gap:10px}
-.destaques li,.todos li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px}
-.destaques svg,.todos svg{width:18px;height:18px;color:var(--verde);flex:none;margin-top:2px}
-.max .destaques svg{color:var(--ouro-esc)}
-.ver-rel{display:inline-flex;align-items:center;gap:6px;margin-top:8px;min-height:36px;padding:0 14px;border-radius:999px;background:#FBF3D9;border:1px solid #E9D49A;color:#6B4E07;font-weight:700;font-size:13.5px;cursor:pointer}
-.ver-rel:hover{background:#F6E7B8}
-.ver-rel svg{width:16px!important;height:16px!important;margin:0!important;color:currentColor!important}
-.destaques li>span{display:flex;flex-direction:column;align-items:flex-start}
-@media(min-width:700px){.janela.larga iframe{width:min(920px,calc(100% - 32px))}}
-@media(min-width:1100px){.janela.cheia iframe{width:calc(100% - 32px);max-width:1480px;border-radius:18px}}
-.plano details{margin-top:16px;border-top:1px solid var(--linha);padding-top:12px}
-.plano summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:44px;font-size:14.5px;font-weight:700;color:var(--roxo-esc);cursor:pointer}
-.plano summary::-webkit-details-marker{display:none}
-.plano summary svg{width:18px;height:18px;transition:transform .2s}
-.plano details[open] summary svg{transform:rotate(180deg)}
-.todos{list-style:none;display:grid;gap:8px;padding:6px 0 4px}
-.todos .grupo{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--suave);margin-top:8px}
-.todos li.nao{color:var(--suave)}
-.todos li.nao svg{color:#A39CB3}
-.plano .btn{width:100%;margin-top:18px}
-.max .btn-roxo{background:linear-gradient(90deg,#C9A227,#E3C25A);color:#2A1F02;box-shadow:0 10px 22px -10px rgba(160,123,18,.8)}
-.max .btn-roxo:hover{background:linear-gradient(90deg,#B8901C,#D4B13F)}
-.contratar-cta{margin-top:24px;text-align:center}
-.contratar-cta .local{margin:14px 0 0;font-size:14px;color:var(--tinta-2)}
-.compara{display:flex;gap:12px;align-items:flex-start;background:#FFFFFF;border:1.5px solid var(--roxo);border-radius:16px;padding:14px 16px;margin:12px 0 18px;font-size:14.5px;line-height:1.5;color:var(--tinta-2)}
-.compara b{color:var(--tinta)}
-.compara svg{width:22px;height:22px;flex:none;color:var(--roxo);margin-top:2px}
-.condicoes{margin-top:18px;font-size:13px;color:var(--suave);text-align:center}
-
-
-/* questionário */
-.quiz{margin-top:24px;background:#fff;border:1px solid var(--linha);border-radius:24px;padding:20px;box-shadow:var(--sombra)}
-.quiz-barra{height:6px;border-radius:6px;background:var(--lilas-1);overflow:hidden}
-.quiz-barra i{display:block;height:100%;width:0;background:var(--roxo);border-radius:6px;transition:width .3s}
-.quiz-n{margin-top:14px;font-size:12.5px;font-weight:700;color:var(--suave)}
-.quiz h3{margin-top:4px;font-size:19px;font-weight:700;letter-spacing:-.01em}
-.opcoes{display:grid;gap:10px;margin-top:16px}
-.opcoes button{display:flex;align-items:center;gap:12px;min-height:54px;text-align:left;padding:12px 14px;border:1.5px solid var(--linha);border-radius:14px;font-size:15px;font-weight:600;transition:border-color .15s,background .15s}
-.opcoes button:hover{border-color:var(--roxo-claro);background:var(--lilas-0)}
-.opcoes button::before{content:"";width:18px;height:18px;border-radius:50%;border:2px solid var(--lilas-2);flex:none}
-.quiz-voltar{margin-top:14px;font-size:14px;font-weight:600;color:var(--suave);min-height:40px}
-.resultado{text-align:center}
-.resultado .r-tag{font-size:12.5px;font-weight:700;color:var(--suave)}
-.resultado h3{font-size:26px;font-weight:800;margin-top:4px}
-.resultado p{margin-top:8px;color:var(--tinta-2);font-size:15px}
-.resultado .acoes{display:grid;gap:10px;margin-top:18px}
-
-/* investimento em equipamentos */
-.resp{display:grid;gap:14px;margin-top:22px}
-@media(min-width:760px){.resp{grid-template-columns:1fr 1fr}}
-.resp-col{background:#fff;border:1px solid var(--linha);border-radius:20px;padding:20px;box-shadow:var(--sombra)}
-.resp-col.octa{border-color:var(--roxo)}
-.resp-col h3{font-size:17px;font-weight:800}
-.resp-col.octa h3{color:var(--roxo)}
-.resp-col ul{list-style:none;display:grid;gap:10px;margin-top:12px}
-.resp-col li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
-.resp-col li svg{width:18px;height:18px;flex:none;margin-top:3px;color:var(--suave)}
-.resp-col.octa li svg{color:var(--verde-txt)}
-.imp-link{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;font-size:14.5px;font-weight:600;text-decoration:none}
-.imp-link u{text-underline-offset:3px;white-space:nowrap}
-.imp-link i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;border:1px solid #EBD898;color:var(--ouro-esc);font-style:normal;font-weight:700;flex:none}
-.eq-aviso{display:flex;gap:12px;align-items:flex-start;margin-top:20px;background:#fff;border:1.5px solid var(--roxo);border-radius:16px;padding:14px 16px;font-size:15px;color:var(--tinta-2)}
-.eq-aviso b{color:var(--tinta)}
-.eq-aviso svg{color:var(--roxo);margin-top:1px}
-.kits{display:grid;gap:14px;margin-top:20px}
-@media(min-width:900px){.kits{grid-template-columns:repeat(3,1fr);align-items:start}}
-.kit{background:#fff;border:1px solid var(--linha);border-radius:20px;padding:20px;box-shadow:var(--sombra)}
-.kit-dest{border-color:var(--lilas-2)}
-.kit h3{font-size:19px;font-weight:800}
-.kit-desc{margin-top:4px;font-size:14px;color:var(--suave)}
-.kit-total{margin-top:14px;display:flex;flex-direction:column;gap:2px}
-.kit-total b{font-size:26px;font-weight:800;letter-spacing:-.02em}
-.kit-total span{font-size:13px;font-weight:600;color:var(--suave)}
-.kit details{margin-top:12px;border-top:1px solid var(--linha);padding-top:4px}
-.kit summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:44px;font-size:14.5px;font-weight:700;color:var(--roxo-esc);cursor:pointer}
-.kit summary::-webkit-details-marker{display:none}
-.kit summary i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--lilas-0);color:var(--roxo);font-style:normal;font-size:18px;transition:transform .2s}
-.kit details[open] summary i{transform:rotate(45deg)}
-.kit ul{list-style:none;display:grid;gap:8px;padding:4px 0 2px}
-.kit li{display:flex;justify-content:space-between;gap:12px;font-size:14px;border-bottom:1px dashed var(--linha);padding-bottom:8px}
-.kit li b{white-space:nowrap}
-.bobina-info{display:flex;gap:10px;align-items:flex-start;margin-top:10px;width:100%;background:#fff;border:1px solid var(--linha);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--tinta-2)}
-.bobina-info b{color:var(--tinta)}
-.bobina-info svg{color:var(--roxo);margin-top:1px}
-.eq-manter{margin-top:16px;background:#fff;border:1px dashed var(--lilas-2);border-radius:16px;padding:14px 16px;font-size:14.5px;color:var(--tinta-2)}
-.eq-manter b{color:var(--tinta)}
-.eq-nota{margin-top:16px;font-size:13px;color:var(--suave);text-align:center}
-/* o que a loja precisa */
-.precisa{display:grid;gap:12px;margin-top:24px}
-@media(min-width:720px){.precisa{grid-template-columns:repeat(3,1fr)}}
-.precisa div{display:flex;gap:12px;align-items:center;padding:16px;border-radius:16px;background:#fff;border:1px solid var(--linha)}
-.precisa .ic{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--lilas-1);color:var(--roxo);flex:none}
-.precisa b{display:block;font-size:15px}
-.precisa span{font-size:13.5px;color:var(--suave)}
-
-/* dúvidas */
-.faq{margin-top:22px;border-top:1px solid var(--linha)}
-.faq details{border-bottom:1px solid var(--linha)}
-.faq summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:14px 0;font-size:16px;font-weight:600;cursor:pointer}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--lilas-0);color:var(--roxo);flex:none;font-style:normal;transition:transform .2s}
-.faq details[open] summary i{transform:rotate(45deg)}
-.faq p{padding:0 0 18px;color:var(--tinta-2);font-size:15px}
-
-/* chamada final */
-.final{background:var(--roxo);color:#fff;text-align:center;border-radius:28px;padding:36px 22px;background-image:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(255,255,255,.18),transparent 70%)}
-.final h2{color:#fff;margin-top:0}
-.final p{margin-top:10px;color:#EDE7FB;font-size:16px}
-.final .btn{margin-top:22px;background:#fff;color:var(--roxo-esc);width:100%;max-width:360px}
-.final small{display:block;margin-top:12px;font-size:13px;color:#D9CCF7}
+/* ---------- contato ---------- */
+#contato{overflow:hidden;isolation:isolate}
+#contato::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 70% at 50% 0%,rgba(109,40,217,.4),transparent 70%)}
+.contato{display:grid;gap:34px}
+@media(min-width:960px){.contato{grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}}
+.contato-dados{margin-top:26px;display:grid;gap:10px;color:var(--texto-2);font-size:15px}
+.contato-dados a{color:var(--texto);font-weight:600}
+.copiar{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--violeta-claro);border:1px solid var(--linha-2);border-radius:999px;padding:4px 12px;margin-left:6px}
+.form{border-radius:26px;padding:24px 20px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--linha-2)}
+@media(min-width:760px){.form{padding:32px}}
+.form fieldset{border:0}
+.form legend,.form label{font-weight:700;font-size:15px;display:block;margin-bottom:12px}
+.opcoes{display:flex;flex-wrap:wrap;gap:8px}
+.opcoes input{position:absolute;opacity:0;pointer-events:none}
+.opcoes label{margin:0;font-weight:600;font-size:14px;padding:10px 14px;border-radius:999px;border:1px solid var(--linha-2);color:var(--texto-2);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.opcoes label:hover{border-color:var(--violeta-claro);color:#fff}
+.opcoes input:checked + label{background:rgba(139,92,246,.35);border-color:var(--violeta-claro);color:#fff}
+.opcoes input:focus-visible + label{outline:3px solid var(--ouro);outline-offset:2px}
+.campo{margin-top:22px}
+.campo textarea,.campo input{width:100%;border-radius:14px;border:1px solid var(--linha-2);background:rgba(10,6,18,.6);padding:14px 16px;font-size:16px;resize:vertical;min-height:52px}
+.campo textarea{min-height:104px}
+.campo textarea::placeholder,.campo input::placeholder{color:var(--suave)}
+.campo textarea:focus,.campo input:focus{outline:none;border-color:var(--violeta-claro);box-shadow:0 0 0 3px rgba(139,92,246,.25)}
+.form .btn{width:100%;margin-top:22px}
+.form .obs{margin-top:12px;font-size:13px;color:var(--suave);text-align:center}
 
 /* rodapé */
-footer{padding:36px 0 calc(36px + env(safe-area-inset-bottom));border-top:1px solid var(--linha);font-size:14px;color:var(--suave)}
-footer .cx{display:grid;gap:16px}
-footer .marca{color:var(--tinta)}
-footer .contato-rodape{color:var(--tinta-2);font-weight:600}
-footer .contato-rodape a{color:var(--roxo-esc);text-decoration:underline;text-underline-offset:3px}
-footer nav{display:flex;flex-wrap:wrap;gap:8px 20px;font-weight:600;color:var(--tinta-2)}
+footer{padding:44px 0 96px;border-top:1px solid var(--linha);color:var(--texto-2);font-size:14px}
+@media(min-width:900px){footer{padding-bottom:44px}}
+footer .cx{display:grid;gap:18px}
+footer nav{display:flex;flex-wrap:wrap;gap:10px 22px;font-weight:600}
+footer nav a:hover{color:#fff}
+footer .ass{color:var(--suave);font-size:13px}
 
-/* botão fixo de WhatsApp (celular) */
-.zap-fixo{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--verde-txt);color:#fff;box-shadow:0 12px 24px -10px rgba(22,163,74,.9);transition:transform .2s,opacity .2s}
-.zap-fixo svg{width:28px;height:28px}
-.zap-fixo.some{opacity:0;pointer-events:none;transform:scale(.8)}
+/* botão fixo do WhatsApp */
+.zap-fixo{position:fixed;right:16px;bottom:16px;z-index:50;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#16A34A;color:#fff;box-shadow:0 14px 30px -10px rgba(22,163,74,.7);transition:opacity .25s,transform .25s}
+.zap-fixo svg{width:30px;height:30px}
+.zap-fixo.some{opacity:0;transform:translateY(20px);pointer-events:none}
+
+/* janela da demonstração */
+.janela{position:fixed;inset:0;z-index:60;background:rgba(6,3,12,.92);display:none;flex-direction:column}
+.janela.aberta{display:flex}
+.janela-topo{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;color:#fff;font-weight:600;font-size:14.5px}
+.janela-topo button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--linha-2);font-weight:700}
+.janela iframe{flex:1;width:100%;border:0;background:#fff}
+@media(min-width:700px){.janela iframe{width:420px;margin:0 auto 16px;border-radius:28px}.janela.larga iframe{width:calc(100% - 32px);max-width:1400px;border-radius:18px}}
 
 /* entrada suave */
-.surge{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.surge{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 .surge.on{opacity:1;transform:none}
-/* na loja: painel + impressora */
-.loja-grid{display:grid;gap:28px;margin-top:28px;align-items:start}
-@media(min-width:900px){.loja-grid{grid-template-columns:1.3fr .7fr;gap:40px}}
-.tablet{background:linear-gradient(145deg,#2A2633,#0E0C12 60%,#24202C);border-radius:28px;padding:12px;box-shadow:inset 0 0 0 1.5px #4A4555,0 24px 40px -18px rgba(30,21,51,.55)}
-.painel-tela{background:#F6F3FD;border-radius:18px;overflow:hidden}
-.painel-topo{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:var(--tinta);color:#fff;font-size:13.5px;font-weight:700}
-.painel-topo span{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#D9CCF7}
-.ao-vivo{width:8px;height:8px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:pulsa 1.8s infinite}
-@keyframes pulsa{70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
-.fila-tit{display:flex;justify-content:space-between;padding:12px 14px 4px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--suave)}
-.fila{list-style:none;display:grid;gap:10px;padding:8px 14px 14px;min-height:340px;align-content:start}
-.ped{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:start;background:#fff;border:1px solid var(--linha);border-radius:14px;padding:12px;box-shadow:var(--sombra);transition:opacity .4s,transform .4s}
-.ped .pos{grid-row:span 2;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--lilas-1);color:var(--roxo-esc);font-weight:800;font-size:14px}
-.ped b{font-size:14.5px}
-.ped .orig{display:inline-block;margin-left:6px;font-size:11.5px;font-weight:700;color:var(--roxo-esc);background:var(--lilas-0);border:1px solid var(--lilas-2);border-radius:6px;padding:1px 6px;vertical-align:1px}
-.ped .hr{font-size:12.5px;color:var(--suave);font-weight:600;text-align:right}
-.ped .itens{grid-column:2/4;font-size:13px;color:var(--tinta-2);line-height:1.45}
-.ped .itens em{font-style:normal;color:var(--suave)}
-.ped.novo{border-color:var(--roxo);box-shadow:0 0 0 3px var(--lilas-1),var(--sombra)}
-.ped.novo .pos{background:var(--roxo);color:#fff}
-.ped .tag-novo{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#fff;background:var(--roxo);border-radius:6px;padding:1px 6px;vertical-align:1px}
-.ped.entra{opacity:0;transform:translateY(14px)}
-.ped.sai{opacity:0;transform:translateY(-14px)}
-.legenda{margin-top:12px;font-size:13.5px;color:var(--suave);text-align:center}
-.impressora-box{display:flex;flex-direction:column;align-items:center}
-.impressora{position:relative;width:min(260px,72vw);padding-top:196px}
-.papel-janela{position:absolute;left:12%;right:12%;bottom:94px;height:200px;overflow:hidden}
-.papel{position:absolute;left:0;right:0;bottom:0;background:#fff;padding:14px 14px 22px;font:500 12px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#222;box-shadow:0 6px 16px -8px rgba(0,0,0,.35);transform:translateY(100%);transition:transform 2.2s steps(22,end);-webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 8px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/12px 8px repeat-x;mask:linear-gradient(#000,#000) top/100% calc(100% - 8px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/12px 8px repeat-x}
-.papel.fora{transform:translateY(0)}
-.papel .c{text-align:center}
-.papel .grande{font-size:15px;font-weight:800}
-.papel hr{border:0;border-top:1px dashed #999;margin:6px 0}
-.corpo-imp{position:relative;height:96px;border-radius:18px 18px 22px 22px;background:linear-gradient(180deg,#3A3644,#1E1B24);box-shadow:inset 0 1.5px 0 #5A5566,0 18px 30px -16px rgba(30,21,51,.6)}
-.corpo-imp::before{content:"";position:absolute;left:10%;right:10%;top:22px;height:8px;border-radius:4px;background:#0B0A0E;box-shadow:inset 0 2px 3px #000}
-.corpo-imp::after{content:"";position:absolute;right:20px;bottom:20px;width:10px;height:10px;border-radius:50%;background:#4ADE80;box-shadow:0 0 8px #4ADE80}
-.corpo-imp span{position:absolute;left:20px;bottom:16px;font-size:11px;font-weight:700;letter-spacing:.12em;color:#8C869A}
-.imp-info{margin-top:18px;width:100%;background:var(--ouro-claro);border:1px solid #EBD898;border-radius:16px;color:#5A4507}
-.imp-info summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:12px 14px;font-size:14.5px;font-weight:600;cursor:pointer}
-.imp-info summary::-webkit-details-marker{display:none}
-.imp-info summary i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;border:1px solid #EBD898;color:var(--ouro-esc);font-style:normal;font-size:20px;font-weight:700;flex:none;transition:transform .2s}
-.imp-info[open] summary i{transform:rotate(45deg)}
-.imp-info .corpo{padding:0 14px 14px;font-size:14px}
-.imp-info ul{list-style:none;display:grid;gap:6px;margin:4px 0 10px}
-.imp-info li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed #EBD898;padding-bottom:6px}
-.imp-info li b{white-space:nowrap}
-.imp-info small{display:block;font-size:12.5px;color:#6B5A1E}
-@media (prefers-reduced-motion:reduce){.ao-vivo{animation:none}.papel{transition:none}.ped{transition:none}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.surge{opacity:1;transform:none;transition:none}.aviso{animation:none}}
 
-/* Cartão do extra: estilo "jogo", coral, flutuando devagar */
-.extra{--coral:#0E8FA8;--coral-2:#0B6E8A;--coral-esc:#07485C;position:relative;margin:34px 0 14px;border-radius:28px;padding:24px 20px;color:#fff;
- background:radial-gradient(110% 70% at 0% 0%,#2BB5C9 0%,transparent 60%),linear-gradient(160deg,var(--coral),var(--coral-2));
- border:3px solid #fff;box-shadow:0 8px 0 var(--coral-esc),0 24px 40px -14px rgba(7,72,92,.55);animation:extra-flutua 3.6s ease-in-out infinite}
-@keyframes extra-flutua{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-10px) rotate(.4deg)}}
-.extra::after{content:"";position:absolute;inset:10px 10px auto;height:38%;border-radius:20px 20px 60% 60%/20px 20px 30px 30px;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0));pointer-events:none}
-.extra .fita{background:#fff;color:var(--coral-esc);box-shadow:0 3px 0 rgba(7,72,92,.35)}
-.ver-ex{position:relative;z-index:1;display:inline-flex;align-items:center;gap:10px;margin-top:16px;min-height:44px;padding:0 16px 0 6px;border-radius:999px;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.85);color:#fff;font:700 14.5px var(--f);cursor:pointer}
-.ver-ex .play{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;color:var(--coral-2)}
-.ver-ex .play svg{width:14px;height:14px;margin-left:2px}
-.ver-ex:hover{background:rgba(255,255,255,.3)}
-.ver-ex:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
-.extra-top{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
-.extra h3{font-size:22px;font-weight:800;text-shadow:0 2px 0 rgba(7,72,92,.35)}
-.extra .para{margin-top:6px;color:#E6FAFD;font-size:15px;line-height:1.5;max-width:520px}
-.extra .preco{margin-top:0}
-.extra .preco b{font-size:28px;color:#fff;text-shadow:0 2px 0 rgba(7,72,92,.35)}
-.extra .preco .per{color:#C9F1F7}
-.mini-cartela{display:flex;gap:6px;margin-top:16px}
-.mini-cartela i{width:26px;height:26px;border-radius:50%;border:2px dashed rgba(255,255,255,.6);background:rgba(255,255,255,.12)}
-.mini-cartela i.on{border:0;background:#fff;box-shadow:0 3px 0 rgba(7,72,92,.45);animation:extra-pula 2.4s ease-in-out infinite}
-.mini-cartela i.on:nth-child(2){animation-delay:.12s}.mini-cartela i.on:nth-child(3){animation-delay:.24s}.mini-cartela i.on:nth-child(4){animation-delay:.36s}
-.mini-cartela i.on:nth-child(5){animation-delay:.48s}.mini-cartela i.on:nth-child(6){animation-delay:.6s}.mini-cartela i.on:nth-child(7){animation-delay:.72s}
-@keyframes extra-pula{0%,30%,100%{transform:translateY(0)}15%{transform:translateY(-7px)}}
-.mini-cartela i.pr{border:2px solid #fff;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:13px;font-style:normal;animation:extra-premio 2.4s ease-in-out infinite}
-@keyframes extra-premio{0%,60%,100%{transform:scale(1)}75%{transform:scale(1.25) rotate(-10deg)}}
-.extra-b .ver-ex{width:100%;justify-content:center}
-.extra-it{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.extra-it li{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:13px;font-weight:700;line-height:1.25;color:#fff;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.35);border-radius:16px;padding:12px 6px}
-.extra-it .ic{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--coral-2);box-shadow:0 3px 0 rgba(7,72,92,.45)}
-.extra-it .ic svg{width:22px;height:22px}
-.extra .para{font-size:16px!important;font-weight:600}
-.extra .btn{position:relative;z-index:1;width:100%;margin-top:20px;border-radius:999px;background:#fff;border:0;color:var(--coral-esc);font-weight:800;box-shadow:0 5px 0 var(--coral-esc);transition:transform .1s,box-shadow .1s}
-.extra .btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--coral-esc)}
-@media (prefers-reduced-motion:reduce){.extra,.mini-cartela i{animation:none!important}}
-@media(min-width:900px){.extra{display:grid;grid-template-columns:1fr 1fr;gap:10px 40px;padding:28px 32px;align-items:center}.extra-it{margin-top:0}}
-.planos.unico{grid-template-columns:1fr;max-width:560px;margin-left:auto;margin-right:auto}
-.planos.unico .extra{margin-top:14px}
-@media(min-width:900px){.planos.unico{grid-template-columns:1.05fr 1fr;max-width:none;align-items:start;gap:28px}.planos.unico .extra{display:block;margin-top:0;padding:24px 22px}.planos.unico .extra-it{margin-top:18px}}
-
-/* ---------- visual v22 ---------- */
-.plano-notas{display:grid;gap:12px;margin-top:22px}
-.plano-notas .todos-planos,.plano-notas .compara{margin:0;border:1px solid var(--lilas-2);height:100%}
-@media(min-width:900px){.plano-notas{grid-template-columns:1fr 1fr}.planos.unico{align-items:start}.hist-passos{flex-wrap:nowrap}}
-.extra{--coral:#4C1D95;--coral-2:#2E1065;--coral-esc:#1A0B3D;background:radial-gradient(110% 70% at 0% 0%,#7C3AED 0%,transparent 60%),linear-gradient(160deg,var(--coral),var(--coral-2));box-shadow:0 8px 0 var(--coral-esc),0 24px 40px -14px rgba(46,16,101,.55);animation:none}
-.extra .fita{background:#F2C14E;color:#3A2A05;box-shadow:0 3px 0 rgba(26,11,61,.35)}
-.extra h3,.extra .preco b{text-shadow:0 2px 0 rgba(26,11,61,.4)}
-.extra .preco b{color:#F2C14E}
-.extra .para{color:#EDE4FF}.extra .preco .per{color:#D9C8FF}
-.extra-it .ic{color:#5B21B6;box-shadow:0 3px 0 rgba(26,11,61,.45)}
-.extra .btn{background:#F2C14E;color:#3A2A05}
-#na-loja{background:radial-gradient(90% 60% at 100% 0%,#3B1F78 0%,transparent 60%),#17102B;color:#fff}
-#na-loja .etq{color:#C4B5FD}#na-loja h2{color:#fff}#na-loja .intro,#na-loja .legenda{color:#CFC6E6}
-#na-loja .tablet{box-shadow:inset 0 0 0 1.5px #5A5368,0 30px 50px -20px rgba(0,0,0,.8)}
-#na-loja .painel-tela{color:var(--tinta)}
-.ex-motivos{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
-.ex-motivos li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;color:var(--tinta-2)}
-.ex-motivos svg{width:20px;height:20px;flex:none;margin-top:2px;color:var(--verde-txt)}
-.ex-motivos b{color:var(--tinta)}
-#exemplos .trilho .demo{width:min(290px,76vw)}
-@media(min-width:900px){#exemplos .cx{display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:56px;align-content:center}#exemplos .cx > *{grid-column:1}#exemplos .trilho{grid-column:2;grid-row:1 / span 6;margin:0;padding:0;align-self:center;overflow:visible}#exemplos .trilho .demo{width:310px}}
-/* exemplo separado: celular do cliente + painel da loja ao vivo */
-.vivo{position:relative;overflow:hidden;flex:1;min-height:0;background:#0E0B09}
-.vivo iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#0E0B09}
-.celular-vivo{display:block;width:100%;border-radius:44px}
-.painel-vivo{margin-top:30px;min-width:0}
-.monitor{background:linear-gradient(145deg,#2A2633,#0E0C12 60%,#24202C);border-radius:22px;padding:10px;box-shadow:inset 0 0 0 1.5px #4A4555,0 24px 40px -18px rgba(30,21,51,.55)}
-.monitor-tela{display:flex;height:560px;border-radius:14px;background:#F4ECDD}
-.monitor-tela.vivo{background:#F4ECDD}
-.monitor-tela iframe{background:#F4ECDD}
-.monitor-pe{display:none}
-.vivo-espera{margin:auto;font-size:14px;font-weight:700;color:#6B6478}
-.legenda-vivo{margin:14px 0 0;font-size:14.5px;color:var(--tinta-2);text-align:center}
-.legenda-vivo b{color:var(--tinta)}
-@media(min-width:900px){#exemplos .cx > .painel-vivo{grid-column:1 / -1}}
-@media(min-width:1100px){
-  #exemplos .cx{grid-template-columns:310px minmax(0,1fr);column-gap:48px;align-items:start}
-  #exemplos .cx > *{grid-column:1 / -1}
-  #exemplos .ex-motivos{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-  #exemplos .trilho{grid-column:1;grid-row:auto;margin:34px 0 0;align-self:start}
-  #exemplos .cx > .painel-vivo{grid-column:2;margin-top:34px;align-self:center}
-  .monitor-tela{height:auto;aspect-ratio:16/10.4}
-  .monitor-pe{display:block;width:150px;height:46px;margin:0 auto;background:linear-gradient(#24202C,#0E0C12);clip-path:polygon(22% 0,78% 0,100% 100%,0 100%)}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .surge{opacity:1;transform:none;transition:none}
+  .rede .pulso,.nucleo img,.cel-etq,.ped.novo,.painel{animation:none}
+  .rede .pulso{display:none}
+  .dor::after{transition:none}
 }
-#contratar{background:radial-gradient(90% 60% at 100% 0%,#3B1F78 0%,transparent 60%),#17102B;color:#fff}
-#contratar .passo{color:var(--tinta)}#contratar .etq{color:#C4B5FD}#contratar h2{color:#fff}#contratar .contratar-cta .local{color:#CFC6E6}
-#na-loja .loja-grid{grid-template-columns:1fr!important;justify-items:center}
-#na-loja .loja-grid > div:first-child{display:none}
-.fecho{background:radial-gradient(80% 90% at 0% 0%,#7C3AED 0%,transparent 60%),linear-gradient(160deg,#5B21B6,#2E1065);color:#fff;text-align:center}
-.fecho h2{color:#fff;margin-top:0}
-.fecho p{margin:12px auto 0;max-width:34rem;color:#E4D9FF;font-size:16.5px}
-.fecho .acoes{justify-content:center;margin-top:24px;gap:12px;display:flex;flex-wrap:wrap}
-.btn-claro{background:#fff;color:var(--roxo-esc);box-shadow:0 12px 24px -12px rgba(0,0,0,.6)}
-.btn-vazado{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
-/* faixa "teve outra ideia?" */
-.ideia{position:relative;display:grid;grid-template-columns:auto 1fr;gap:14px 18px;align-items:center;text-align:left;max-width:860px;margin:44px auto 0;padding:24px;border-radius:24px;background:linear-gradient(135deg,#FFF8E1,#FDE9A8);color:var(--tinta);box-shadow:0 0 0 3px #F2C14E,0 24px 50px -18px rgba(0,0,0,.6)}
-.ideia-ic{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;font-size:32px;background:#fff;box-shadow:0 6px 0 #E0A92E;animation:ideia-pula 2.6s ease-in-out infinite}
-.ideia-on{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--verde-txt);background:#fff;border-radius:999px;padding:4px 11px 4px 9px}
-.ideia-on i{width:9px;height:9px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:ideia-pulso 1.8s infinite}
-.ideia h3{margin:8px 0 4px;font-size:clamp(21px,2.6vw,26px);line-height:1.2;color:var(--tinta)}
-.ideia p{margin:0;max-width:none;color:var(--tinta-2);font-size:16px}
-.ideia-btn{grid-column:1 / -1;justify-self:stretch;justify-content:center;gap:10px;background:#16A34A;color:#fff;font-size:17px;min-height:54px;box-shadow:0 8px 0 #0F7A35,0 18px 30px -12px rgba(22,163,74,.7)}
-.ideia-btn:hover{background:#15803D}
-.ideia-btn svg{width:22px;height:22px}
-@media(min-width:760px){.ideia{grid-template-columns:auto 1fr auto;padding:26px 28px}.ideia-btn{grid-column:auto;justify-self:end;padding:0 26px}}
-@keyframes ideia-pulso{70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
-@keyframes ideia-pula{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-6deg)}}
-@media (prefers-reduced-motion:reduce){.ideia-ic,.ideia-on i{animation:none}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
- {"@type":"Organization","@id":"https://octasites.com.br/#org","name":"Octa Sites","url":"https://octasites.com.br/","logo":"https://octasites.com.br/img/logo.png","areaServed":{"@type":"AdministrativeArea","name":"Sul de Minas, Minas Gerais, Brasil"},"contactPoint":{"@type":"ContactPoint","telephone":"+55-35-99994-5992","contactType":"sales","availableLanguage":"Portuguese"}},
- {"@type":"SoftwareApplication","name":"Octa Completo","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Sistema de pedidos por aproximação (NFC) e QR code para estabelecimentos de comida: o cliente pede pelo celular e o pedido chega no painel da loja, com comanda impressa automaticamente.","url":"https://octasites.com.br/#planos","provider":{"@id":"https://octasites.com.br/#org"},"offers":{"@type":"Offer","price":"149.90","priceCurrency":"BRL","url":"https://octasites.com.br/#planos","availability":"https://schema.org/InStock","description":"Mensal, com 30 dias grátis para testar. Anual: R$ 1.499,00."}}
+ {"@type":"Organization","@id":"https://octasites.com.br/#org","name":"OCTA","alternateName":"Octa Sites","url":"https://octasites.com.br/","logo":"https://octasites.com.br/img/logo.png","slogan":"A OCTA transforma necessidades em soluções inteligentes.","description":"Desenvolvimento de sistemas sob medida, aplicativos e automações para pequenas e médias empresas.","areaServed":{"@type":"AdministrativeArea","name":"Sul de Minas, Minas Gerais, Brasil"},"contactPoint":{"@type":"ContactPoint","telephone":"+55-35-99994-5992","contactType":"sales","availableLanguage":"Portuguese"}},
+ {"@type":"WebSite","@id":"https://octasites.com.br/#site","url":"https://octasites.com.br/","name":"OCTA","inLanguage":"pt-BR","publisher":{"@id":"https://octasites.com.br/#org"}}
 ]}
 </script>
 </head>
@@ -558,225 +412,447 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px;font-weight:600;color:var(--
 
 <header class="barra" id="barra">
   <div class="cx">
-    <a class="marca" href="#inicio" aria-label="Octa Sites, início"><img src="img/logo.png" alt=""><span>OCTA <b>SITES</b></span></a>
-    <nav aria-label="Seções">
-      <a href="#como-funciona">Como funciona</a>
-      <a href="#exemplos">Exemplos</a>
-      <a href="#planos">Planos</a>
-      <a href="#duvidas">Dúvidas</a>
+    <a class="marca" href="#inicio" aria-label="OCTA, início"><img src="/img/logo.png" alt=""><span>OCTA</span></a>
+    <nav class="nav-pc" aria-label="Seções">
+      <a href="#solucoes">Soluções</a>
+      <a href="#como-trabalhamos">Como trabalhamos</a>
+      <a href="#demonstracoes">Demonstrações</a>
+      <a href="#sobre">Sobre</a>
     </nav>
-    <a class="btn btn-roxo" href="#planos">Ver preço</a>
+    <div class="barra-dir">
+      <a class="btn btn-luz" href="#contato"><span class="so-pc">Fale com a OCTA</span><span class="so-cel">Contato</span></a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuCel" aria-label="Abrir o menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+    </div>
   </div>
+  <nav class="menu-cel" id="menuCel" aria-label="Menu">
+    <a href="#solucoes">Soluções</a>
+    <a href="#como-trabalhamos">Como trabalhamos</a>
+    <a href="#demonstracoes">Demonstrações</a>
+    <a href="#sobre">Sobre a OCTA</a>
+    <a href="#contato">Contato</a>
+  </nav>
 </header>
 
 <main id="inicio">
 
-<!-- topo -->
-<section class="topo" aria-labelledby="titulo">
+<!-- ===================== ABERTURA ===================== -->
+<section class="abertura" aria-labelledby="titulo">
   <div class="cx">
     <div>
-      <span class="selo-topo"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M9 7a7 7 0 0 1 0 10"/><path d="M12.5 4.5a10.5 10.5 0 0 1 0 15"/><path d="M16 2a14 14 0 0 1 0 20"/></svg></i>Encoste o celular na mesa e peça</span>
-      <h1 id="titulo">Transforme seu cardápio em <em>pedidos automáticos.</em></h1>
-      <p class="lead">Seus clientes pedem pelo celular. Nada de anotar no papel e nada de comissão: tudo chega organizado e pronto para atender.</p>
+      <span class="essencia"><i aria-hidden="true"></i>A OCTA transforma necessidades em soluções inteligentes.</span>
+      <h1 id="titulo">Processos complicados viram <em>sistemas simples.</em></h1>
+      <p class="lead">A OCTA desenvolve <b>sistemas sob medida, aplicativos e automações</b> para empresas que querem parar de perder tempo com papel, planilha e retrabalho.</p>
       <div class="acoes">
-        <a class="btn btn-roxo" href="#exemplos">Testar um cardápio<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn-borda" href="#planos">Ver o plano e o preço</a>
+        <a class="btn btn-luz" href="#contato">Contar a minha necessidade<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-linha" href="#solucoes">Ver as soluções</a>
       </div>
-      <div class="provas">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Sem comissão por pedido</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>30 dias grátis para testar</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Tudo incluso por R$ 5 por dia</span>
-      </div>
+      <div class="fatos"><span>Pequenas e médias empresas</span><span>Feito para a rotina de cada negócio</span><span>Conversa sem compromisso</span></div>
     </div>
-    <div class="topo-visual" aria-hidden="true">
-      <div class="celular"><div class="ilha"></div><div class="hist-qr"><div class="mesa"><span class="ico"><span class="ondas"><i></i><i></i><i></i></span><svg class="nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M9 7a7 7 0 0 1 0 10"/><path d="M12.5 4.5a10.5 10.5 0 0 1 0 15"/><path d="M16 2a14 14 0 0 1 0 20"/></svg></span><em>Encoste o celular aqui</em><b>MESA 4</b><span class="mini-qr">QR</span></div><div class="link">Abrir cardápio · Mineiro Burger</div><small>O cliente encosta o celular na plaquinha da mesa</small></div><i class="hist-toque t1"></i><div class="hist-sacola"><span><b>Combo Clássico</b>R$&nbsp;39,00</span><em>Enviar pedido</em></div><i class="hist-toque t2"></i><div class="hist-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Pedido enviado</div><div class="hist-coz"><b>NA COZINHA</b><div class="card"><b>Pedido nº 24 · Mesa 4 <i>NOVO</i></b>1x Combo Clássico com Coca-Cola</div><div class="imp"><div class="papel"><b>MESA 4</b>Pedido nº 24 · 19:44<br>1x Combo Clássico<br>&nbsp;&nbsp;Coca-Cola</div></div></div><div class="tela"><div class="status"><b>9:41</b><span><svg viewBox="0 0 18 12" fill="#111"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" fill="#111"><path d="M8 2.5c2.3 0 4.4.9 6 2.4l1.3-1.3A10.3 10.3 0 0 0 8 .6 10.3 10.3 0 0 0 .7 3.6L2 4.9a8.5 8.5 0 0 1 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.3-1.3A6.6 6.6 0 0 0 8 4.2c-1.8 0-3.5.7-4.7 1.9l1.3 1.3c.9-.8 2.1-1.3 3.4-1.3zM8 9.6l2-2a2.8 2.8 0 0 0-4 0z"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#111" opacity=".5"/><rect x="2" y="2" width="17" height="8" rx="1.8" fill="#111"/><rect x="23.5" y="4" width="1.8" height="4" rx=".9" fill="#111" opacity=".5"/></svg></span></div><img src="demos/hamburgueria/tela.jpg" alt=""></div></div>
-      <div class="aviso a1"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></i><span><b>Novo pedido · Mesa 4</b>1 Combo Clássico</span></div>
-      <div class="aviso a2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></i><span><b>Comanda impressa</b>direto na cozinha</span></div>
-      <ol class="hist-passos"><li><i>1</i>Encosta na mesa</li><li><i>2</i>Pede pelo celular</li><li><i>3</i>Chega na cozinha</li></ol>
+
+    <div>
+      <div class="rede" id="rede" aria-hidden="true">
+        <div class="halo"></div>
+        <svg class="fios" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <polygon class="anel2" points="50,4 82.5,17.5 96,50 82.5,82.5 50,96 17.5,82.5 4,50 17.5,17.5"/>
+          <polygon class="anel" points="50,10 78.3,21.7 90,50 78.3,78.3 50,90 21.7,78.3 10,50 21.7,21.7"/>
+        </svg>
+        <svg class="fios" id="fios" viewBox="0 0 100 100"></svg>
+        <div class="nucleo-borda"></div>
+        <div class="nucleo"><img src="/img/logo.png" alt=""></div>
+        <!-- os 8 braços: data-a é o ângulo, data-s a situação (disp = disponível, dev = em desenvolvimento, med = sob medida) -->
+        <span class="no" data-a="0" data-s="disp">Pedidos</span>
+        <span class="no" data-a="45" data-s="dev">Agendamento</span>
+        <span class="no" data-a="90" data-s="dev">Estoque</span>
+        <span class="no" data-a="135" data-s="dev">Orçamentos</span>
+        <span class="no" data-a="180" data-s="dev">Compras</span>
+        <span class="no" data-a="225" data-s="med">Automações</span>
+        <span class="no" data-a="270" data-s="med">Aplicativos</span>
+        <span class="no" data-a="315" data-s="med">Sob medida</span>
+      </div>
+      <div class="rede-leg"><span><i class="l1"></i>Disponível</span><span><i class="l2"></i>Em desenvolvimento</span><span><i class="l3"></i>Sob medida</span></div>
     </div>
   </div>
 </section>
 
-<!-- como funciona -->
-<section id="como-funciona" aria-labelledby="cf-t">
+<!-- ===================== DORES ===================== -->
+<section class="dores" id="dores" aria-labelledby="dr-t">
   <div class="cx">
-    <span class="etq">Como funciona</span>
-    <h2 id="cf-t">Do celular do cliente para a cozinha, em segundos.</h2>
-    <p class="intro">O cliente não precisa baixar aplicativo. O cardápio abre direto no navegador do celular.</p>
-    <div class="passos">
-      <div class="passo surge"><div class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M9 7a7 7 0 0 1 0 10"/><path d="M12.5 4.5a10.5 10.5 0 0 1 0 15"/><path d="M16 2a14 14 0 0 1 0 20"/></svg></div><h3>Encosta o celular</h3><p>Cada mesa tem uma tag NFC. O cliente encosta o celular e o cardápio abre, já com o número da mesa.</p><small>Ou lê o QR code da plaquinha</small></div>
-      <div class="passo surge"><div class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div><h3>Escolhe e pede</h3><p>O cliente vê as fotos, escolhe as opções e envia o pedido pelo celular.</p></div>
-      <div class="passo surge"><div class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div><h3>Chega no painel</h3><p>A loja recebe o pedido na hora, com aviso sonoro, em ordem de chegada.</p></div>
-      <div class="passo surge"><div class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></div><h3>Sai a comanda</h3><p>A comanda é impressa para a cozinha começar o preparo.</p><small>Sai automaticamente</small></div>
+    <div>
+      <span class="etq">Problemas reais</span>
+      <h2 id="dr-t">Toda empresa tem uma tarefa que toma tempo demais.</h2>
     </div>
-    <div class="nota-delivery"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17h4V5H2v12h3"/><path d="M14 9h4l4 4v4h-3"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg><span><b>Só faz delivery?</b> O cliente pede pelo link da loja, para entregar ou retirar, e o pedido chega no mesmo painel.</span></div>
-  </div>
-</section>
-
-<!-- exemplos -->
-<section id="exemplos" aria-labelledby="ex-t">
-  <div class="cx">
-    <span class="etq">Exemplos</span>
-    <h2 id="ex-t">Toque no celular e faça um pedido de teste.</h2>
-    <p class="intro">A Mineiro Burger é uma hamburgueria fictícia, com as cores e o cardápio dela. O cardápio do seu negócio fica com a sua marca.</p>
-    <div class="demo-aviso"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span><b>O exemplo mostra todas as funções do plano Octa Completo:</b> pedido pela mesa, balcão e delivery, adicionais e combos, encomendas com data, promoções em destaque, pedir a conta e chamar o garçom.</span></div>
-    <ul class="ex-motivos"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Monte um pedido</b> como se fosse o cliente na mesa.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Veja o pedido chegar</b> no painel da loja e a comanda sair.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Chame o garçom</b> e ouça a campainha tocar no painel.</span></li></ul>
-    <div class="trilho" id="trilho">
-      <div class="demo" data-demo="hamburgueria"><button type="button" aria-label="Abrir o exemplo da Mineiro Burger"><div class="celular"><div class="ilha"></div><div class="tela"><div class="status"><b>9:41</b><span><svg viewBox="0 0 18 12" fill="#111"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" fill="#111"><path d="M8 2.5c2.3 0 4.4.9 6 2.4l1.3-1.3A10.3 10.3 0 0 0 8 .6 10.3 10.3 0 0 0 .7 3.6L2 4.9a8.5 8.5 0 0 1 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.3-1.3A6.6 6.6 0 0 0 8 4.2c-1.8 0-3.5.7-4.7 1.9l1.3 1.3c.9-.8 2.1-1.3 3.4-1.3zM8 9.6l2-2a2.8 2.8 0 0 0-4 0z"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#111" opacity=".5"/><rect x="2" y="2" width="17" height="8" rx="1.8" fill="#111"/><rect x="23.5" y="4" width="1.8" height="4" rx=".9" fill="#111" opacity=".5"/></svg></span></div><img src="demos/hamburgueria/tela.jpg" alt="" loading="lazy"></div><span class="tocar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Toque para testar</span></div></button><h3>Mineiro Burger</h3><p>Hamburgueria</p></div>
-    </div>
-    <div class="painel-vivo" id="painelVivo">
-      <div class="monitor"><div class="monitor-tela vivo" id="painelTela" data-w="820" data-src="demos/hamburgueria/?ver=painel"><span class="vivo-espera">Painel da loja</span></div></div>
-      <div class="monitor-pe" aria-hidden="true"></div>
-      <p class="legenda-vivo"><b>Painel da hamburgueria.</b> Faça um pedido no celular e veja chegar aqui, com a comanda saindo na impressora.</p>
+    <div class="dores-lista">
+      <span class="dor">Pedido anotado no papel</span>
+      <span class="dor">Agenda no caderno e no WhatsApp</span>
+      <span class="dor">Planilha que ninguém atualiza</span>
+      <span class="dor">Produto que acaba sem aviso</span>
+      <span class="dor">Orçamento feito à mão, um por um</span>
+      <span class="dor">Compra de última hora</span>
+      <p class="dores-fim">A OCTA olha para essas tarefas e transforma cada uma em <b>um sistema que trabalha sozinho.</b></p>
     </div>
   </div>
 </section>
 
-<!-- planos -->
-<section id="planos" class="alt" aria-labelledby="pl-t">
+<!-- ===================== PARA QUEM ===================== -->
+<section id="negocios" aria-labelledby="ng-t">
   <div class="cx">
-    <span class="etq">Plano</span>
-    <h2 id="pl-t">Um plano só, com tudo incluso.</h2>
-    <div class="garantia-selo"><span class="sel">30<br>dias</span><span><b>Teste grátis por 30 dias</b>Sem cartão e sem compromisso. Se não gostar, é só não continuar.</span></div>
-    <div class="ciclo" role="group" aria-label="Forma de pagamento">
-      <button type="button" aria-pressed="true" data-ciclo="mes">Mensal</button>
-      <button type="button" aria-pressed="false" data-ciclo="ano">Anual <small>2 meses grátis</small></button>
-    </div>
+    <span class="etq">Soluções para o seu negócio</span>
+    <h2 id="ng-t">Do salão de bairro à empresa <em>em crescimento.</em></h2>
+    <p class="intro">Cada empresa tem um tamanho e uma rotina. A OCTA começa pelo que a sua empresa precisa agora e cresce junto com ela.</p>
 
-    
-    
-    <div class="planos unico">
-      <article class="plano prem" aria-labelledby="p-oc">
-        <span class="fita">Tudo incluso</span>
-        <h3 id="p-oc">OCTA COMPLETO</h3>
-        <p class="para">Para restaurante, lanchonete, pizzaria, padaria, café ou marmitaria.</p>
-        <p class="resultado">Mesas, balcão e delivery no mesmo sistema, com todos os recursos liberados.</p>
-        <div class="preco" data-mes="R$ 149,90" data-ano="R$ 1.499,00"><b>R$ 149,90</b><span class="per">/mês</span></div>
-        <p class="dia" data-mes="Apenas R$ 5 por dia" data-ano="Economia de R$ 299,80 no ano">Apenas R$ 5 por dia</p>
-        <ul class="destaques">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Mesas e produtos sem limite, com tag NFC e QR code</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Comanda impressa automaticamente</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Delivery e retirada: você define o valor da entrega por bairro</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Adicionais, combos e encomendas com data</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Pedir a conta dividida e chamar o garçom pelo celular, com campainha no painel</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Relatório mensal de vendas<button type="button" class="ver-rel" id="verRelatorio">Ver exemplo do relatório<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Suporte com resposta em até 24 horas</li>
-          </ul>
-        <details>
-          <summary>Ver todos os recursos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
-          <ul class="todos">
-            <li class="grupo">Também inclui</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Avisos do pedido pelo WhatsApp</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Endereço preenchido pelo CEP</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Opções do produto e observações</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Painel com aviso sonoro</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Produto esgotado com 1 toque</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Acompanhar o pedido e “Meus pedidos”</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Visor de combos e promoções no topo do cardápio</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Links do Instagram e do WhatsApp</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Melhorias: apresente suas ideias e a Octa Sites coloca em prática no seu sistema</li>
-          </ul>
-        </details>
-        <a class="btn btn-roxo" href="https://wa.me/5535999945992?text=Ol%C3%A1!%20Quero%20come%C3%A7ar%20o%20teste%20gr%C3%A1tis%20da%20Octa%20Sites." target="_blank" rel="noopener">Começar meu teste grátis</a>
-      </article>
-    <article class="extra" aria-labelledby="ex-fid">
-      <span class="fita">Extra opcional</span>
-      <div class="extra-a">
-        <div class="extra-top"><h3 id="ex-fid">Cartela de fidelidade</h3><div class="preco"><b>+ R$ 29,90</b><span class="per">/mês</span></div></div>
-        <p class="para">O cliente junta selos e volta para ganhar o prêmio.</p>
-        <div class="mini-cartela" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="pr">🎁</i></div>
-      </div>
-      <div class="extra-b">
-        <ul class="extra-it">
-          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span>1 selo por pedido</li>
-          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span>Prêmio escolhido pela loja</li>
-          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg></span>Chame quem sumiu</li>
+    <div class="segmentos">
+      <article class="seg surge">
+        <span class="seg-num">01 · PEQUENOS NEGÓCIOS</span>
+        <h3>Rotina organizada e cliente bem atendido.</h3>
+        <p>Para quem atende o público todos os dias e ainda depende de papel, caderno e mensagem no WhatsApp para dar conta de tudo.</p>
+        <ul class="seg-itens">
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span><div><b>Barbearias, salões, manicures e estética</b><span>Agenda online, lembrete automático e histórico de cada cliente.</span></div></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18M5 11a7 7 0 0 1 14 0M4 15h16l-1.5 4h-13zM12 4V3"/></svg></span><div><b>Restaurantes, lanchonetes e padarias</b><span>Cardápio no celular e pedidos que chegam sozinhos na cozinha.</span></div></li>
         </ul>
-        <button type="button" class="ver-ex" id="verCartela"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span>Ver exemplo no celular</button>
-        <a class="btn btn-borda" href="https://wa.me/5535999945992?text=Ol%C3%A1!%20Tenho%20interesse%20na%20cartela%20de%20fidelidade%20da%20Octa%20Sites." target="_blank" rel="noopener">Quero a cartela de fidelidade</a>
+        <div class="acoes-seg">
+          <a class="link-seta" href="#solucoes" data-abre="agendamento">Agendamento<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="link-seta" href="#solucoes" data-abre="pedidos">Pedidos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+
+      <article class="seg surge">
+        <span class="seg-num">02 · EMPRESAS EM CRESCIMENTO</span>
+        <h3>Gestão clara, do estoque à proposta.</h3>
+        <p>Para empresas com mais produtos, mais pessoas e mais etapas, que precisam enxergar a operação inteira em um só lugar.</p>
+        <ul class="seg-itens">
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></span><div><b>Estoque, orçamentos e compras</b><span>Saber o que tem, quanto custa e o que precisa repor, sem planilha.</span></div></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg></span><div><b>Tudo integrado</b><span>As soluções conversam entre si e formam um sistema de gestão do jeito da empresa.</span></div></li>
+        </ul>
+        <div class="acoes-seg">
+          <a class="link-seta" href="#solucoes" data-abre="estoque">Estoque<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="link-seta" href="#solucoes" data-abre="orcamentos">Orçamentos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="link-seta" href="#solucoes" data-abre="compras">Compras<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SOLUÇÕES =====================
+     Para adicionar uma solução nova:
+     1. copie um <button class="aba"> e mude o id (aba-xxx) e o aria-controls (sol-xxx);
+     2. copie um <article class="painel"> inteiro e mude o id (sol-xxx) e o aria-labelledby;
+     3. use o selo certo: "selo disp" (disponível), "selo demo" (demonstração),
+        "selo dev" (em desenvolvimento) ou "selo med" (sob medida).
+     ==================================================== -->
+<section id="solucoes" aria-labelledby="sl-t">
+  <div class="cx">
+    <div class="sol-topo">
+      <div>
+        <span class="etq">Nossas soluções</span>
+        <h2 id="sl-t">Um sistema para cada <em>dor de cabeça.</em></h2>
+        <p class="intro">A OCTA mostra com clareza o que já está pronto e o que está sendo construído.</p>
+      </div>
+      <div class="legenda" aria-label="O que cada selo quer dizer">
+        <div><span class="selo disp">Disponível</span>pronto para contratar</div>
+        <div><span class="selo dev">Em desenvolvimento</span>sendo construído</div>
+        <div><span class="selo med">Sob medida</span>feito para cada empresa</div>
+      </div>
+    </div>
+
+    <div class="abas" role="tablist" aria-label="Soluções da OCTA">
+      <button class="aba" role="tab" id="aba-pedidos" aria-controls="sol-pedidos" aria-selected="true"><i class="pt disp"></i>Pedidos</button>
+      <button class="aba" role="tab" id="aba-agendamento" aria-controls="sol-agendamento" aria-selected="false" tabindex="-1"><i class="pt"></i>Agendamento</button>
+      <button class="aba" role="tab" id="aba-estoque" aria-controls="sol-estoque" aria-selected="false" tabindex="-1"><i class="pt"></i>Estoque</button>
+      <button class="aba" role="tab" id="aba-orcamentos" aria-controls="sol-orcamentos" aria-selected="false" tabindex="-1"><i class="pt"></i>Orçamentos</button>
+      <button class="aba" role="tab" id="aba-compras" aria-controls="sol-compras" aria-selected="false" tabindex="-1"><i class="pt"></i>Compras</button>
+      <button class="aba" role="tab" id="aba-medida" aria-controls="sol-medida" aria-selected="false" tabindex="-1"><i class="pt med"></i>Sob medida</button>
+    </div>
+
+    <!-- PEDIDOS: disponível -->
+    <article class="painel" role="tabpanel" id="sol-pedidos" aria-labelledby="aba-pedidos" tabindex="0">
+      <div>
+        <span class="selo disp">Disponível</span>
+        <h3>Pedidos automáticos</h3>
+        <p class="resumo">Para restaurantes, lanchonetes, padarias e cafés. O cliente pede pelo celular e o pedido chega na cozinha.</p>
+        <p class="problema"><b>O problema</b>Pedido anotado no papel, cozinha esperando o garçom e cliente esperando para ser atendido.</p>
+        <ul class="ganhos">
+          <li><span><b>Menos espera:</b> o cliente lê o QR code ou encosta o celular na mesa e pede sozinho.</span></li>
+          <li><span><b>Zero pedido perdido:</b> tudo chega no painel, em ordem, com aviso sonoro.</span></li>
+          <li><span><b>Cozinha organizada:</b> comanda impressa e pedidos separados por status.</span></li>
+          <li><span><b>Delivery e balcão</b> no mesmo sistema, sem comissão por pedido.</span></li>
+        </ul>
+        <div class="painel-acoes">
+          <a class="btn btn-luz" href="/solucoes/pedidos/">Conhecer o sistema de pedidos</a>
+          <a class="link-seta" href="#demonstracoes">Testar a demonstração<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <div class="tela-app" aria-hidden="true">
+        <div class="tp"><i></i><i></i><i></i><span>Painel da loja</span><em>Ao vivo</em></div>
+        <div class="cp">
+          <div class="colunas">
+            <div class="col"><b>Novos</b><div class="ped novo"><b>Nº 24 · Mesa 4</b>2x Uai Smash<br>1x Batata frita</div><div class="ped"><b>Nº 23 · Balcão</b>1x Cheese Salada</div></div>
+            <div class="col"><b>Preparo</b><div class="ped"><b>Nº 22 · Delivery</b>1x Combo Clássico</div><div class="ped"><b>Nº 21 · Mesa 2</b>1x Canastra Bacon</div></div>
+            <div class="col"><b>Prontos</b><div class="ped pronto"><b>Nº 20 · Mesa 1</b>2x Brownie</div></div>
+          </div>
+        </div>
       </div>
     </article>
-    </div>
-    <div class="plano-notas"><div class="todos-planos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span><b>Você altera o cardápio quando quiser.</b> Preços, fotos, produtos e o que está esgotado mudam na hora, pelo painel, sem pagar nada a mais.</span></div><div class="compara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h8M8 14h3M8 18h3M14 14h2M14 18h2"/></svg><span><b>Faça a conta.</b> Nos aplicativos de entrega, um pedido de R$ 40 pode deixar até R$ 10 em taxas. Na Octa, o estabelecimento paga R$ 5 por dia e recebe quantos pedidos quiser, pela tag da mesa e pelo próprio link de delivery.</span></div></div>
-    <p class="condicoes">O plano inclui a montagem do sistema em até 15 dias, as tags NFC das mesas já gravadas, os QR codes prontos para impressão, a visita no dia da inauguração e o treinamento do dono, inclusive no teste grátis. Sem fidelidade no plano mensal. Quem preferir pode escolher o plano anual, com 12 meses pelo preço de 10.</p>
-  </div>
-</section>
 
-
-
-<!-- o que fica com o estabelecimento e com a Octa -->
-<section id="equipamentos" class="alt" aria-labelledby="eq-t">
-  <div class="cx">
-    <span class="etq">Para começar</span>
-    <h2 id="eq-t">O que fica com o estabelecimento e o que fica com a Octa.</h2>
-    <div class="resp">
-      <div class="resp-col">
-        <h3>Por conta do estabelecimento</h3>
-        <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Uma tela para o painel: computador, notebook ou tablet</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Impressora térmica de 80 mm, para a comanda</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Bobinas térmicas</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Wi-fi</span></li></ul>
+    <!-- AGENDAMENTO: em desenvolvimento -->
+    <article class="painel" role="tabpanel" id="sol-agendamento" aria-labelledby="aba-agendamento" tabindex="0" hidden>
+      <div>
+        <span class="selo dev">Em desenvolvimento</span>
+        <h3>Agendamento online</h3>
+        <p class="resumo">Para barbearias, salões, manicures e clínicas de estética. O cliente marca o horário sozinho, a qualquer hora.</p>
+        <p class="problema"><b>O problema</b>Horário marcado no caderno, mensagem perdida no WhatsApp e cliente que esquece e não aparece.</p>
+        <ul class="ganhos">
+          <li><span><b>Agenda cheia, sem esforço:</b> o cliente vê os horários livres e escolhe o profissional.</span></li>
+          <li><span><b>Menos faltas:</b> lembrete e confirmação automáticos antes do horário.</span></li>
+          <li><span><b>Cliente conhecido:</b> cadastro e histórico de cada atendimento.</span></li>
+          <li><span><b>Visão do mês:</b> agenda de cada profissional e controle básico do faturamento.</span></li>
+        </ul>
+        <div class="painel-acoes">
+          <a class="btn btn-linha zap-msg" href="#contato" data-interesse="Agendamento online">Conversar sobre agendamento</a>
+        </div>
+        <p class="nota">Esta solução ainda está sendo construída. A tela ao lado é uma ilustração.</p>
       </div>
-      <div class="resp-col octa">
-        <h3>A Octa Sites cuida de</h3>
-        <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Montar o sistema com o cardápio da loja</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Entregar as tags NFC das mesas, já gravadas</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Ajudar a escolher um modelo compatível antes da compra</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Instalar e testar tudo no estabelecimento, no primeiro uso</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Treinar a equipe</span></li></ul>
+      <div class="tela-app" aria-hidden="true">
+        <div class="tp"><i></i><i></i><i></i><span>Agenda · Barbearia</span><em>Ilustração</em></div>
+        <div class="cp">
+          <div class="dias-sem"><div>seg<b>14</b></div><div class="hoje">ter<b>15</b></div><div>qua<b>16</b></div><div>qui<b>17</b></div><div>sex<b>18</b></div><div>sáb<b>19</b></div></div>
+          <div class="dia">
+            <div class="hora"><span>09:00</span><div class="slot oc">Corte · Rafael<small>✓ confirmado</small></div></div>
+            <div class="hora"><span>09:40</span><div class="slot oc">Barba · Diego<small class="lem">lembrete enviado</small></div></div>
+            <div class="hora"><span>10:20</span><div class="slot livre">Horário livre</div></div>
+            <div class="hora"><span>11:00</span><div class="slot oc">Corte e barba · Lucas<small>✓ confirmado</small></div></div>
+            <div class="hora"><span>11:40</span><div class="slot livre">Horário livre</div></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ESTOQUE: em desenvolvimento -->
+    <article class="painel" role="tabpanel" id="sol-estoque" aria-labelledby="aba-estoque" tabindex="0" hidden>
+      <div>
+        <span class="selo dev">Em desenvolvimento</span>
+        <h3>Controle de estoque</h3>
+        <p class="resumo">Para empresas que vendem ou usam muitos produtos e precisam saber, a qualquer momento, o que tem na prateleira.</p>
+        <p class="problema"><b>O problema</b>Contagem na mão, planilha desatualizada e produto que acaba justo quando o cliente pede.</p>
+        <ul class="ganhos">
+          <li><span><b>Estoque em tempo real:</b> cada entrada e saída atualiza o saldo na hora.</span></li>
+          <li><span><b>Aviso antes de faltar:</b> alerta quando um produto chega no estoque mínimo.</span></li>
+          <li><span><b>Tudo registrado:</b> histórico de movimentações, com data e responsável.</span></li>
+          <li><span><b>Decisão com números:</b> relatórios do que mais sai e do que está parado.</span></li>
+        </ul>
+        <div class="painel-acoes">
+          <a class="btn btn-linha zap-msg" href="#contato" data-interesse="Controle de estoque">Conversar sobre estoque</a>
+        </div>
+        <p class="nota">Esta solução ainda está sendo construída. A tela ao lado é uma ilustração.</p>
+      </div>
+      <div class="tela-app" aria-hidden="true">
+        <div class="tp"><i></i><i></i><i></i><span>Estoque</span><em>Ilustração</em></div>
+        <div class="cp">
+          <div class="mini-t"><span>Produto</span><span>Saldo</span></div>
+          <div class="item-est"><b>Parafuso 6 mm</b><b>1.240 un</b><div class="barra-est"><i style="width:82%"></i></div></div>
+          <div class="item-est"><b>Cabo flexível 2,5 mm</b><b>310 m</b><div class="barra-est"><i style="width:58%"></i></div></div>
+          <div class="item-est baixo"><b>Luva de proteção</b><b>12 pares</b><div class="barra-est"><i style="width:12%"></i></div><span>mínimo: 40 pares</span></div>
+          <div class="item-est"><b>Fita isolante</b><b>96 un</b><div class="barra-est"><i style="width:46%"></i></div></div>
+          <div class="alerta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg><span><b>Luva de proteção</b> abaixo do estoque mínimo</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ORÇAMENTOS: em desenvolvimento -->
+    <article class="painel" role="tabpanel" id="sol-orcamentos" aria-labelledby="aba-orcamentos" tabindex="0" hidden>
+      <div>
+        <span class="selo dev">Em desenvolvimento</span>
+        <h3>Orçamentos automáticos</h3>
+        <p class="resumo">Para empresas que fazem propostas todos os dias e perdem tempo montando cada uma do zero.</p>
+        <p class="problema"><b>O problema</b>Orçamento montado à mão, conta feita na calculadora e proposta que some no meio das mensagens.</p>
+        <ul class="ganhos">
+          <li><span><b>Proposta em minutos:</b> escolha o cliente e os itens, e o orçamento fica pronto.</span></li>
+          <li><span><b>Conta sem erro:</b> quantidades, descontos e totais calculados sozinhos.</span></li>
+          <li><span><b>Envio direto</b> para o cliente, com a cara da sua empresa.</span></li>
+          <li><span><b>Nenhum orçamento esquecido:</b> histórico e situação de cada proposta.</span></li>
+        </ul>
+        <div class="painel-acoes">
+          <a class="btn btn-linha zap-msg" href="#contato" data-interesse="Orçamentos automáticos">Conversar sobre orçamentos</a>
+        </div>
+        <p class="nota">Esta solução ainda está sendo construída. A tela ao lado é uma ilustração.</p>
+      </div>
+      <div class="tela-app" aria-hidden="true">
+        <div class="tp"><i></i><i></i><i></i><span>Novo orçamento</span><em>Ilustração</em></div>
+        <div class="cp">
+          <div class="orc-cab"><div><b>Orçamento nº 0142</b><span>Cliente: Mercado Bom Preço</span></div><span class="selo demo" style="font-size:10px">Rascunho</span></div>
+          <div class="linha-orc"><div>Prateleira de aço 5 níveis<br><span>4 un × R$ 389,00</span></div><b>R$ 1.556,00</b></div>
+          <div class="linha-orc"><div>Montagem no local<br><span>1 serviço</span></div><b>R$ 220,00</b></div>
+          <div class="linha-orc"><div>Desconto à vista<br><span>5%</span></div><b>− R$ 88,80</b></div>
+          <div class="total"><span>Total calculado</span><b>R$ 1.687,20</b></div>
+          <div class="botao-fake">Enviar proposta ao cliente</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- COMPRAS: em desenvolvimento -->
+    <article class="painel" role="tabpanel" id="sol-compras" aria-labelledby="aba-compras" tabindex="0" hidden>
+      <div>
+        <span class="selo dev">Em desenvolvimento</span>
+        <h3>Compras inteligentes</h3>
+        <p class="resumo">Para quem compra com frequência e quer repor no momento certo, sem excesso e sem falta.</p>
+        <p class="problema"><b>O problema</b>Lista de compras de cabeça, fornecedor anotado em papel solto e pedido de reposição feito às pressas.</p>
+        <ul class="ganhos">
+          <li><span><b>Lista pronta sozinha:</b> o sistema identifica o que está acabando e sugere a reposição.</span></li>
+          <li><span><b>Fornecedores organizados:</b> contato e histórico de cada um em um só lugar.</span></li>
+          <li><span><b>Pedido aprovado:</b> solicitações de compra com controle de quem pediu.</span></li>
+          <li><span><b>Funciona junto com o estoque,</b> formando um sistema de gestão completo.</span></li>
+        </ul>
+        <div class="painel-acoes">
+          <a class="btn btn-linha zap-msg" href="#contato" data-interesse="Compras inteligentes">Conversar sobre compras</a>
+        </div>
+        <p class="nota">Esta solução ainda está sendo construída. A tela ao lado é uma ilustração.</p>
+      </div>
+      <div class="tela-app" aria-hidden="true">
+        <div class="tp"><i></i><i></i><i></i><span>Lista de reposição</span><em>Ilustração</em></div>
+        <div class="cp">
+          <div class="mini-t"><span>4 itens sugeridos</span><span>Fornecedor</span></div>
+          <div class="compra"><span class="ck ok"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div>Luva de proteção · 60 pares<span>acaba em 3 dias</span></div><em>Distribuidora Sul</em></div>
+          <div class="compra"><span class="ck ok"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div>Fita isolante · 100 un<span>abaixo do mínimo</span></div><em>Elétrica Central</em></div>
+          <div class="compra"><span class="ck"></span><div>Disjuntor 20 A · 30 un<span>saída alta no mês</span></div><em>Elétrica Central</em></div>
+          <div class="compra"><span class="ck"></span><div>Abraçadeira · 500 un<span>acaba em 8 dias</span></div><em>Distribuidora Sul</em></div>
+          <div class="botao-fake">Gerar pedido de compra</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- SOB MEDIDA -->
+    <article class="painel" role="tabpanel" id="sol-medida" aria-labelledby="aba-medida" tabindex="0" hidden>
+      <div>
+        <span class="selo med">Sob medida</span>
+        <h3>A solução da sua empresa</h3>
+        <p class="resumo">Nem toda necessidade cabe em um sistema pronto. A OCTA desenvolve aplicativos, sistemas de gestão e automações a partir da rotina de cada empresa.</p>
+        <p class="problema"><b>O problema</b>Um processo que só a sua empresa tem, e que nenhum programa do mercado resolve do jeito certo.</p>
+        <ul class="ganhos">
+          <li><span><b>Feito para a sua realidade,</b> e não o contrário.</span></li>
+          <li><span><b>Soluções que se conectam:</b> pedidos, estoque, compras e orçamentos podem virar um só sistema.</span></li>
+          <li><span><b>Cresce com a empresa:</b> novas funções entram quando fizerem sentido.</span></li>
+        </ul>
+        <div class="painel-acoes">
+          <a class="btn btn-luz zap-msg" href="#contato" data-interesse="Uma solução sob medida">Apresentar a minha necessidade</a>
+        </div>
+      </div>
+      <div class="tela-app" aria-hidden="true">
+        <div class="tp"><i></i><i></i><i></i><span>Sistema de gestão da sua empresa</span><em>Exemplo</em></div>
+        <div class="cp">
+          <div class="modulos">
+            <div class="mod"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></span><b>Estoque</b></div>
+            <div class="mod"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6"/></svg></span><b>Compras</b></div>
+            <div class="liga">dados compartilhados</div>
+            <div class="mod"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><b>Orçamentos</b></div>
+            <div class="mod"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span><b>Clientes</b></div>
+            <div class="mod nova">+ a função que a sua empresa precisa</div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ===================== COMO TRABALHAMOS ===================== -->
+<section id="como-trabalhamos" aria-labelledby="ct-t">
+  <div class="cx">
+    <span class="etq">Como trabalhamos</span>
+    <h2 id="ct-t">Primeiro entender. <em>Depois desenvolver.</em></h2>
+    <p class="intro">Antes de qualquer linha de código, a OCTA conhece a rotina da empresa. Assim, o sistema resolve o problema certo.</p>
+    <ol class="etapas">
+      <li class="etapa surge"><span class="n">1</span><h3>Conversa</h3><p>A OCTA escuta como a empresa funciona hoje: quem faz o quê, onde está o gargalo e o que toma mais tempo.</p></li>
+      <li class="etapa surge"><span class="n">2</span><h3>Oportunidades</h3><p>As tarefas repetitivas viram uma lista clara do que pode ser automatizado e do que traz mais resultado.</p></li>
+      <li class="etapa surge"><span class="n">3</span><h3>Desenvolvimento</h3><p>A solução é construída para a realidade da empresa, com testes junto da equipe antes de entrar no ar.</p></li>
+      <li class="etapa surge"><span class="n">4</span><h3>Acompanhamento</h3><p>Treinamento, ajustes e novas melhorias, conforme a empresa cresce.</p></li>
+    </ol>
+    <div class="promessa surge"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><p><b>Sem promessa vazia.</b> A OCTA só apresenta como pronto o que já está funcionando. O que está em construção aparece como em desenvolvimento.</p></div>
+  </div>
+</section>
+
+<!-- ===================== DEMONSTRAÇÕES ===================== -->
+<section id="demonstracoes" aria-labelledby="dm-t">
+  <div class="cx">
+    <span class="etq">Demonstrações</span>
+    <h2 id="dm-t">Teste antes de <em>conversar.</em></h2>
+    <p class="intro">As demonstrações funcionam de verdade. Faça um pedido como cliente e veja o pedido chegando no painel da loja.</p>
+
+    <div class="demo-grande">
+      <div>
+        <span class="selo demo">Demonstração funcional</span>
+        <h3>Mineiro Burger<small>Sistema de pedidos · hamburgueria fictícia</small></h3>
+        <p>Um cardápio completo, com lanches, combos, bebidas, delivery e o botão de chamar o garçom.</p>
+        <ol class="demo-passos">
+          <li>Abra o cardápio e monte um pedido como se estivesse na mesa.</li>
+          <li>Abra o painel da loja e veja o pedido chegar, com aviso sonoro.</li>
+        </ol>
+        <div class="acoes">
+          <button class="btn btn-luz" type="button" data-demo="/demos/hamburgueria/?ver=cliente" data-nome="Mineiro Burger · cardápio do cliente">Abrir o cardápio<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
+          <button class="btn btn-linha" type="button" data-demo="/demos/hamburgueria/?ver=painel" data-nome="Mineiro Burger · painel da loja" data-larga="1">Ver o painel da loja</button>
+        </div>
+        <p style="margin-top:16px"><a class="link-seta" href="/solucoes/pedidos/">Planos e detalhes do sistema de pedidos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      </div>
+      <div class="demo-visual">
+        <div class="cel"><div class="ilha"></div><div class="tela"><img src="/demos/hamburgueria/tela.jpg" alt="Cardápio da Mineiro Burger no celular" loading="lazy" width="540" height="1167"></div></div>
+        <div class="cel-etq" aria-hidden="true"><i></i><div><b>Pedido nº 24 recebido</b><span>Mesa 4 · agora</span></div></div>
       </div>
     </div>
-  </div>
-</section>
 
-<!-- como contratar -->
-<section id="contratar" aria-labelledby="ct-t">
-  <div class="cx">
-    <span class="etq">Como contratar</span>
-    <h2 id="ct-t">Do primeiro contato ao sistema no ar.</h2>
-    <div class="passos">
-      <div class="passo"><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg></span><h3>Conversa e amostra</h3><p>Pelo WhatsApp, a Octa Sites entende o seu negócio e monta um cardápio de amostra com alguns produtos da loja, antes de qualquer compromisso.</p></div>
-      <div class="passo"><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><h3>Cardápio</h3><p>A loja manda o cardápio como tiver: foto, PDF ou lista. A Octa Sites organiza os produtos, os preços e as fotos.</p></div>
-      <div class="passo"><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Montagem</h3><p>A Octa Sites monta o sistema e grava as tags NFC das mesas em até 15 dias.</p></div>
-      <div class="passo"><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><h3>Inauguração</h3><p>No primeiro dia, a Octa Sites vai até o estabelecimento, instala, testa e treina a equipe.</p></div>
-    </div>
-    <div class="contratar-cta"><a class="btn btn-roxo" href="https://wa.me/5535999945992?text=Ol%C3%A1!%20Quero%20conhecer%20a%20Octa%20Sites." target="_blank" rel="noopener">Falar no WhatsApp</a><p class="local">A Octa Sites é do Sul de Minas e vai até o estabelecimento no dia da inauguração.</p></div>
-  </div>
-</section>
-
-<!-- dúvidas -->
-<section id="duvidas" class="alt" aria-labelledby="dv-t">
-  <div class="cx">
-    <span class="etq">Dúvidas</span>
-    <h2 id="dv-t">Perguntas frequentes.</h2>
-    <div class="faq">
-      <details><summary>A Octa cobra comissão por pedido?<i>+</i></summary><p>Não. Você paga só a mensalidade do plano, não importa quantos pedidos receba.</p></details>
-      <details><summary>O cliente precisa baixar algum aplicativo?<i>+</i></summary><p>Não. O cardápio abre direto no navegador do celular, ao encostar na tag da mesa, ler o QR code ou tocar no link da loja.</p></details>
-      <details><summary>E se o celular do cliente não tiver NFC?<i>+</i></summary><p>A plaquinha da mesa também tem QR code. Quem tem um celular sem NFC, ou com o NFC desligado, aponta a câmera e o cardápio abre do mesmo jeito.</p></details>
-      <details><summary>O dono consegue mudar preços e produtos?<i>+</i></summary><p>Sim. O próprio dono altera preços, fotos e produtos pelo painel, e marca o que está esgotado com 1 toque.</p></details>
-      <details><summary>Em quanto tempo o sistema fica pronto?<i>+</i></summary><p>Em até 15 dias depois que o estabelecimento envia o cardápio, com fotos e preços.</p></details>
-      <details><summary>Como o cliente paga o pedido?<i>+</i></summary><p>Normalmente, no caixa da loja, como já acontece hoje. O sistema organiza os pedidos e não faz cobrança.</p></details>
-      <details><summary>Como funciona o teste grátis?<i>+</i></summary><p>São 30 dias para usar o sistema na loja, sem pagar nada e sem cartão. A montagem, a visita no dia da inauguração e o treinamento estão inclusos. Se gostar, é só contratar; se não gostar, basta não continuar. Equipamentos, como impressoras, não estão inclusos.</p></details>
-      <details><summary>Como funciona a cartela de fidelidade?<i>+</i></summary><p>É um extra opcional de R$ 29,90 por mês, contratado junto com o plano. O cliente informa o celular depois do pedido e ganha 1 selo a cada pedido confirmado pela loja. Com a cartela completa, ganha o prêmio que a loja escolheu. A loja define quantos selos, qual é o prêmio, o valor mínimo do pedido e por quanto tempo os selos valem.</p></details>
-      <details><summary>Tem contrato de fidelidade ou multa?<i>+</i></summary><p>Não. No pagamento mensal não há fidelidade nem multa. Quem preferir pode escolher o plano anual: o estabelecimento paga 10 meses e usa 12.</p></details>
-      <details><summary>Posso cancelar?<i>+</i></summary><p>Sim, sem multa. Basta avisar com 30 dias de antecedência.</p></details>
-      <details><summary>A Octa vai até o estabelecimento?<i>+</i></summary><p>Sim, no dia da inauguração do sistema, para acompanhar o início e fazer o treinamento básico do dono. O restante do atendimento é feito pelo WhatsApp.</p></details>
-      <details><summary>Como funcionam as melhorias?<i>+</i></summary><p>Você apresenta suas ideias e a Octa Sites coloca em prática no seu sistema, sem limite de pedidos de melhoria.</p></details>
-      <details><summary>A Octa vende a impressora ou o tablet?<i>+</i></summary><p>Não. Tela e impressora são da loja. A Octa Sites ajuda a escolher um modelo compatível e faz a instalação e o teste no primeiro uso.</p></details>
-      <details><summary>E se a internet do estabelecimento cair?<i>+</i></summary><p>O cliente faz o pedido pela internet do próprio celular, então só a tela da loja fica sem conexão. Basta conectar o computador ou o tablet à internet de um celular, usando o roteador do celular (hotspot), e os pedidos continuam chegando.</p></details>
-      <details><summary>Preciso de impressora?<i>+</i></summary><p>Não é obrigatório. Sem impressora, os pedidos aparecem no painel. Para a comanda automática, é preciso uma impressora, que não está inclusa.</p></details>
+    <!-- Para adicionar uma demonstração nova: troque um card "prox" por um "demo-grande". -->
+    <div class="proximas">
+      <div class="prox surge"><span class="selo dev">Em preparação</span><h4>Agendamento online</h4><p>Demonstração da agenda de uma barbearia, com horários, profissionais e lembretes.</p></div>
+      <div class="prox surge"><span class="selo dev">Em preparação</span><h4>Controle de estoque</h4><p>Demonstração com produtos, entradas e saídas e alerta de estoque mínimo.</p></div>
+      <div class="prox surge"><span class="selo med">A sua empresa</span><h4>A próxima pode ser a sua</h4><p>Tem um processo que poderia funcionar sozinho? A OCTA estuda a ideia com você.</p><a class="link-seta zap-msg" href="#contato" data-interesse="Uma solução sob medida">Contar a ideia<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     </div>
   </div>
 </section>
 
-<!-- chamada final -->
-<section class="fecho" aria-labelledby="fc-t">
+<!-- ===================== SOBRE ===================== -->
+<section id="sobre" aria-labelledby="sb-t">
   <div class="cx">
-    <h2 id="fc-t">Pronto para tirar o bloquinho da mesa?</h2>
-    <p>Teste por 30 dias, sem cartão e sem compromisso. A Octa Sites monta tudo e vai até o seu estabelecimento.</p>
-    <div class="acoes"><a class="btn btn-claro" href="https://wa.me/5535999945992?text=Ol%C3%A1!%20Quero%20conhecer%20a%20Octa%20Sites." target="_blank" rel="noopener">Falar no WhatsApp</a><a class="btn btn-vazado" href="#planos">Ver o plano e o preço</a></div>
-    <div class="ideia">
-      <span class="ideia-ic" aria-hidden="true">💡</span>
-      <div class="ideia-txt">
-        <span class="ideia-on"><i></i>Estamos disponíveis</span>
-        <h3>Teve outra ideia para o seu negócio?</h3>
-        <p>Fale com a gente e agende uma visita para colocarmos sua ideia em prática 😉</p>
+    <span class="etq" id="sb-t">Sobre a OCTA</span>
+    <p class="sobre-frase">A OCTA transforma necessidades em <em style="font-style:normal;background:linear-gradient(100deg,#C4B5FD,#8B5CF6 55%,#A855F7);-webkit-background-clip:text;background-clip:text;color:transparent">soluções inteligentes.</em></p>
+    <div class="sobre-grade">
+      <div class="valor surge"><b>Propósito</b><h3>Resolver problemas reais</h3><p>Identificar o que atrapalha a rotina das empresas e transformar isso em sistemas simples, que funcionam no dia a dia.</p></div>
+      <div class="valor surge"><b>Visão</b><h3>Uma parceira de tecnologia</h3><p>Ser a empresa que pequenos e médios negócios procuram para economizar tempo e trabalhar melhor, em qualquer segmento.</p></div>
+      <div class="valor surge"><b>Compromisso</b><h3>Simples, honesto e funcional</h3><p>Linguagem clara, sistema fácil de usar e transparência sobre o que já está pronto e o que ainda está sendo feito.</p></div>
+    </div>
+    <div class="polvo-nota surge">
+      <img src="/img/logo.png" alt="" loading="lazy">
+      <p><b>Por que um polvo?</b> Oito braços, cada um cuidando de uma parte do negócio, e todos ligados ao mesmo centro. É assim que a OCTA pensa as soluções: cada sistema resolve uma tarefa, e juntos eles formam a gestão da empresa.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTATO ===================== -->
+<section id="contato" aria-labelledby="co-t">
+  <div class="cx contato">
+    <div>
+      <span class="etq">Contato</span>
+      <h2 id="co-t">Conte o que toma tempo <em>na sua empresa.</em></h2>
+      <p class="intro">Peça uma demonstração ou apresente uma necessidade. A conversa é pelo WhatsApp e sem compromisso.</p>
+      <div class="contato-dados">
+        <p>WhatsApp: <a href="https://wa.me/5535999945992" target="_blank" rel="noopener">(35) 99994-5992</a><button class="copiar" type="button" id="copiar">Copiar número</button></p>
+        <p>Atendimento no Sul de Minas e on-line.</p>
       </div>
-      <a class="btn ideia-btn" href="https://wa.me/5535999945992?text=Ol%C3%A1!%20Tive%20uma%20ideia%20para%20o%20meu%20neg%C3%B3cio%20e%20quero%20agendar%20uma%20visita." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2.2a9.8 9.8 0 0 0-8.4 14.86L2.3 21.8l4.86-1.28A9.8 9.8 0 1 0 12.04 2.2zm5.43 12.18c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49 2.48 1.07 2.98.86 3.56.8.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>Agendar uma visita</a>
     </div>
+
+    <form class="form" id="form" novalidate>
+      <fieldset>
+        <legend>Qual é o assunto?</legend>
+        <div class="opcoes">
+          <input type="radio" name="interesse" id="i1" value="Demonstração do sistema de pedidos" checked><label for="i1">Demonstração de pedidos</label>
+          <input type="radio" name="interesse" id="i2" value="Agendamento online"><label for="i2">Agendamento</label>
+          <input type="radio" name="interesse" id="i3" value="Controle de estoque"><label for="i3">Estoque</label>
+          <input type="radio" name="interesse" id="i4" value="Orçamentos automáticos"><label for="i4">Orçamentos</label>
+          <input type="radio" name="interesse" id="i5" value="Compras inteligentes"><label for="i5">Compras</label>
+          <input type="radio" name="interesse" id="i6" value="Uma solução sob medida"><label for="i6">Outra necessidade</label>
+        </div>
+      </fieldset>
+      <div class="campo"><label for="nome">Nome e empresa <span style="font-weight:500;color:var(--suave)">(opcional)</span></label><input id="nome" autocomplete="organization" placeholder="Ex.: Ana, Barbearia do Centro"></div>
+      <div class="campo"><label for="msg">Conte em poucas palavras <span style="font-weight:500;color:var(--suave)">(opcional)</span></label><textarea id="msg" placeholder="Ex.: hoje os horários são marcados pelo WhatsApp e muita gente esquece."></textarea></div>
+      <button class="btn btn-zap" type="submit"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.42 9.42 0 0 1-1.44-5.02c0-5.2 4.24-9.44 9.45-9.44a9.4 9.4 0 0 1 9.44 9.45c0 5.21-4.24 9.44-9.44 9.44m8.04-17.48A11.3 11.3 0 0 0 12.04.7C5.77.7.67 5.8.67 12.06c0 2 .52 3.96 1.52 5.68L.57 23.7l6.1-1.6a11.33 11.33 0 0 0 5.37 1.37h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.04-1.18-5.89-3.33-8.04"/></svg>Enviar pelo WhatsApp</button>
+      <p class="obs">Abre o WhatsApp com a mensagem pronta. Nada é enviado antes de você tocar em enviar.</p>
+    </form>
   </div>
 </section>
 
@@ -784,136 +860,110 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px;font-weight:600;color:var(--
 
 <footer>
   <div class="cx">
-    <a class="marca" href="#inicio"><img src="img/logo.png" alt=""><span>OCTA <b>SITES</b></span></a>
-    <nav aria-label="Rodapé"><a href="#como-funciona">Como funciona</a><a href="#exemplos">Exemplos</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a><a href="https://wa.me/5535999945992" target="_blank" rel="noopener">WhatsApp</a><a href="privacidade/">Privacidade</a></nav>
-    <p class="contato-rodape">WhatsApp: <a href="https://wa.me/5535999945992" target="_blank" rel="noopener">(35) 99994-5992</a> · Atendimento no Sul de Minas</p>
-    <p>© 2026 Octa Sites. Sistema de pedidos para estabelecimentos de comida.</p>
+    <a class="marca" href="#inicio"><img src="/img/logo.png" alt=""><span>OCTA</span></a>
+    <nav aria-label="Rodapé"><a href="#solucoes">Soluções</a><a href="/solucoes/pedidos/">Sistema de pedidos</a><a href="#demonstracoes">Demonstrações</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a><a href="/privacidade/">Privacidade</a></nav>
+    <p>WhatsApp: <a href="https://wa.me/5535999945992" target="_blank" rel="noopener">(35) 99994-5992</a> · Sul de Minas</p>
+    <p class="ass">© 2026 OCTA (Octa Sites). Sistemas, aplicativos e automações para empresas.</p>
   </div>
 </footer>
 
-<a class="zap-fixo" id="zapFixo" href="https://wa.me/5535999945992?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20a%20Octa%20Sites." target="_blank" rel="noopener" aria-label="Falar com a Octa Sites pelo WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.42 9.42 0 0 1-1.44-5.02c0-5.2 4.24-9.44 9.45-9.44a9.4 9.4 0 0 1 9.44 9.45c0 5.21-4.24 9.44-9.44 9.44m8.04-17.48A11.3 11.3 0 0 0 12.04.7C5.77.7.67 5.8.67 12.06c0 2 .52 3.96 1.52 5.68L.57 23.7l6.1-1.6a11.33 11.33 0 0 0 5.37 1.37h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.04-1.18-5.89-3.33-8.04"/></svg></a>
+<a class="zap-fixo some" id="zapFixo" href="https://wa.me/5535999945992?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20OCTA%20e%20quero%20saber%20mais." target="_blank" rel="noopener" aria-label="Falar com a OCTA pelo WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.42 9.42 0 0 1-1.44-5.02c0-5.2 4.24-9.44 9.45-9.44a9.4 9.4 0 0 1 9.44 9.45c0 5.21-4.24 9.44-9.44 9.44m8.04-17.48A11.3 11.3 0 0 0 12.04.7C5.77.7.67 5.8.67 12.06c0 2 .52 3.96 1.52 5.68L.57 23.7l6.1-1.6a11.33 11.33 0 0 0 5.37 1.37h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.04-1.18-5.89-3.33-8.04"/></svg></a>
 
-<div class="janela" id="janela" role="dialog" aria-modal="true" aria-label="Exemplo de cardápio">
-  <div class="janela-topo"><span id="janelaNome">Exemplo</span><button type="button" id="fechar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>Voltar ao site</button></div>
-  <iframe id="demoFrame" title="Exemplo de cardápio" src="about:blank"></iframe>
+<div class="janela" id="janela" role="dialog" aria-modal="true" aria-label="Demonstração">
+  <div class="janela-topo"><span id="janelaNome">Demonstração</span><button type="button" id="fechar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>Voltar ao site</button></div>
+  <iframe id="demoFrame" title="Demonstração" src="about:blank"></iframe>
 </div>
 
 <script>
 (function(){
   'use strict';
-  var Z='https://wa.me/5535999945992?text=';
+  var NUM='5535999945992';
+  var reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* barra e botão fixo */
-  var barra=document.getElementById('barra'), zap=document.getElementById('zapFixo');
-  function rola(){ barra.classList.toggle('rolou',scrollY>8); zap.classList.toggle('some',scrollY<500); }
-  addEventListener('scroll',rola,{passive:true}); rola();
-
-  /* entrada suave */
-  if('IntersectionObserver' in window){
-    var ob=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); ob.unobserve(e.target); } }); },{threshold:.05,rootMargin:'0px 0px -5% 0px'});
-    document.querySelectorAll('.surge').forEach(function(el){ ob.observe(el); });
-  } else document.querySelectorAll('.surge').forEach(function(el){ el.classList.add('on'); });
-  setTimeout(function(){ document.querySelectorAll('.surge').forEach(function(el){ el.classList.add('on'); }); }, 2500);
-
-  /* carrossel: pontinhos */
-  var trilho=document.getElementById('trilho'), pts=document.querySelectorAll('#pontos i'), cards=trilho.querySelectorAll('.demo');
-  trilho.addEventListener('scroll',function(){
-    var c=trilho.scrollLeft+trilho.clientWidth/2, m=0, d=1e9;
-    cards.forEach(function(k,i){ var x=k.offsetLeft+k.offsetWidth/2, dd=Math.abs(x-c); if(dd<d){d=dd;m=i;} });
-    pts.forEach(function(p,i){ p.classList.toggle('on',i===m); });
-  },{passive:true});
-
-  /* exemplo separado: o celular mostra só o cliente e o monitor mostra só o painel (as duas telas conversam sozinhas) */
-  function ajustaVivo(v){ var f=v.querySelector('iframe'); if(!f) return; var W=matchMedia('(min-width:1100px)').matches||v.dataset.sempre?(+v.dataset.w||v.clientWidth):Math.max(v.clientWidth,340), e=v.clientWidth/W; f.style.width=W+'px'; f.style.height=Math.ceil(v.clientHeight/e)+'px'; f.style.transform='scale('+e+')'; }
-  function criaVivo(v,src,titulo){ var f=document.createElement('iframe'); f.title=titulo; f.src=src; v.textContent=''; v.appendChild(f); ajustaVivo(v); }
-  addEventListener('resize',function(){ [].forEach.call(document.querySelectorAll('.vivo'),ajustaVivo); });
-  function ligaCelular(k,botao){
-    var cel=botao.querySelector('.celular'), tela=cel.querySelector('.tela'), img=tela.querySelector('img'), toc=cel.querySelector('.tocar');
-    var caixa=document.createElement('div'); caixa.className='celular-vivo'; botao.parentNode.insertBefore(caixa,botao); caixa.appendChild(cel); botao.remove(); if(toc) toc.remove();
-    var v=document.createElement('div'); v.className='vivo'; v.dataset.w='390'; v.dataset.sempre='1'; tela.replaceChild(v,img);
-    criaVivo(v,'demos/hamburgueria/?ver=cliente','Celular do cliente: cardápio do Mineiro Burger');
+  /* barra, menu do celular e botão fixo */
+  var barra=document.getElementById('barra'), zap=document.getElementById('zapFixo'), contato=document.getElementById('contato');
+  function rola(){
+    barra.classList.toggle('rolou',scrollY>8);
+    var perto=contato.getBoundingClientRect().top<innerHeight*0.9;
+    zap.classList.toggle('some',scrollY<600||perto);
   }
+  addEventListener('scroll',rola,{passive:true}); rola();
+  var menuBtn=document.getElementById('menuBtn'), menu=document.getElementById('menuCel');
+  menuBtn.addEventListener('click',function(){ var a=menu.classList.toggle('aberto'); menuBtn.setAttribute('aria-expanded',a); });
+  menu.addEventListener('click',function(e){ if(e.target.tagName==='A'){ menu.classList.remove('aberto'); menuBtn.setAttribute('aria-expanded','false'); } });
+
+  /* desenho da abertura: posiciona os 8 braços e liga cada um ao centro */
   (function(){
-    var pt=document.getElementById('painelTela'); if(!pt) return;
-    function liga(){ if(pt.querySelector('iframe')) return; criaVivo(pt,pt.dataset.src,'Painel da loja do Mineiro Burger'); }
-    if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(es){ if(es.some(function(e){return e.isIntersecting;})){ io.disconnect(); liga(); } },{rootMargin:'500px'}); io.observe(pt); } else liga();
+    var rede=document.getElementById('rede'), fios=document.getElementById('fios'), NS='http://www.w3.org/2000/svg';
+    [].forEach.call(rede.querySelectorAll('.no'),function(no,i){
+      var a=(+no.dataset.a-90)*Math.PI/180, x=50+40*Math.cos(a), y=50+40*Math.sin(a);
+      no.style.left=x+'%'; no.style.top=y+'%';
+      var s=no.dataset.s; if(s==='disp') no.classList.add('on'); if(s==='med') no.classList.add('med');
+      no.insertBefore(document.createElement('i'),no.firstChild);
+      var x0=50+18*Math.cos(a), y0=50+18*Math.sin(a), x1=50+33*Math.cos(a), y1=50+33*Math.sin(a), d='M'+x0+' '+y0+'L'+x1+' '+y1;
+      var f=document.createElementNS(NS,'path'); f.setAttribute('d',d); f.setAttribute('class','fio'+(s==='disp'?' on':'')); f.setAttribute('vector-effect','non-scaling-stroke'); fios.appendChild(f);
+      var p=document.createElementNS(NS,'path'); p.setAttribute('d',d); p.setAttribute('class','pulso'+(s==='disp'?' on':'')); p.setAttribute('pathLength','200'); p.style.animationDelay=(i*0.6)+'s'; fios.appendChild(p);
+    });
   })();
 
-  /* janela da demonstração */
+  /* entrada suave e risco nas dores */
+  if('IntersectionObserver' in window && !reduz){
+    var ob=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); ob.unobserve(e.target); } }); },{threshold:.15});
+    document.querySelectorAll('.surge,.dores').forEach(function(el){ ob.observe(el); });
+    setTimeout(function(){ document.querySelectorAll('.surge').forEach(function(el){ el.classList.add('on'); }); },4000);
+  } else document.querySelectorAll('.surge,.dores').forEach(function(el){ el.classList.add('on'); });
+
+  /* abas das soluções */
+  var abas=[].slice.call(document.querySelectorAll('.aba'));
+  function abre(aba,foco){
+    abas.forEach(function(a){ var on=a===aba; a.setAttribute('aria-selected',on); a.tabIndex=on?0:-1; document.getElementById(a.getAttribute('aria-controls')).hidden=!on; });
+    if(foco) aba.focus();
+    aba.scrollIntoView({block:'nearest',inline:'nearest',behavior:reduz?'auto':'smooth'});
+  }
+  abas.forEach(function(a,i){
+    a.addEventListener('click',function(){ abre(a); });
+    a.addEventListener('keydown',function(e){
+      var n=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(!n) return;
+      e.preventDefault(); abre(abas[(i+n+abas.length)%abas.length],true);
+    });
+  });
+  document.querySelectorAll('[data-abre]').forEach(function(l){
+    l.addEventListener('click',function(){ var a=document.getElementById('aba-'+l.dataset.abre); if(a) abre(a); });
+  });
+
+  /* botões "Conversar sobre..." já marcam o assunto no formulário */
+  document.querySelectorAll('.zap-msg').forEach(function(b){
+    b.addEventListener('click',function(){
+      var v=b.dataset.interesse; [].forEach.call(document.querySelectorAll('input[name=interesse]'),function(r){ if(r.value===v) r.checked=true; });
+    });
+  });
+
+  /* formulário: monta a mensagem e abre o WhatsApp */
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var int=(document.querySelector('input[name=interesse]:checked')||{}).value||'Conhecer a OCTA';
+    var nome=document.getElementById('nome').value.trim(), msg=document.getElementById('msg').value.trim();
+    var t='Olá! Vim pelo site da OCTA.'+(nome?' Sou '+nome+'.':'')+'\nAssunto: '+int+'.'+(msg?'\n'+msg:'');
+    window.open('https://wa.me/'+NUM+'?text='+encodeURIComponent(t),'_blank','noopener');
+  });
+  var cp=document.getElementById('copiar');
+  cp.addEventListener('click',function(){
+    var ok=function(){ cp.textContent='Número copiado'; setTimeout(function(){ cp.textContent='Copiar número'; },2000); };
+    if(navigator.clipboard) navigator.clipboard.writeText('35999945992').then(ok,function(){}); else ok();
+  });
+
+  /* janela das demonstrações */
   var jan=document.getElementById('janela'), fr=document.getElementById('demoFrame'), nome=document.getElementById('janelaNome'), ultimo=null;
-  var DEMOS=window.OCTA_DEMOS||{};
-  cards.forEach(function(k){
-    k.querySelector('button').addEventListener('click',function(){
-      var id=k.dataset.demo; ultimo=this;
-      nome.textContent='Exemplo: '+k.querySelector('h3').textContent;
-      if(id==='hamburgueria'&&matchMedia('(min-width:1100px)').matches){ ligaCelular(k,this); return; }
-      if(DEMOS[id]) fr.srcdoc=DEMOS[id]; else fr.src='demos/'+id+'/'+(id==='hamburgueria'?'?ver=cliente':'');
-      jan.classList.add('aberta'); if(id!=='hamburgueria') jan.classList.add('cheia'); document.body.style.overflow='hidden';
+  document.querySelectorAll('[data-demo]').forEach(function(b){
+    b.addEventListener('click',function(){
+      ultimo=b; nome.textContent=b.dataset.nome; fr.title=b.dataset.nome; fr.src=b.dataset.demo;
+      jan.classList.toggle('larga',!!b.dataset.larga); jan.classList.add('aberta'); document.body.style.overflow='hidden';
       document.getElementById('fechar').focus();
     });
   });
-  document.getElementById('verRelatorio').addEventListener('click',function(){
-    ultimo=this; nome.textContent='Exemplo de relatório mensal';
-    fr.title='Exemplo de relatório mensal'; fr.src='relatorio-exemplo/';
-    jan.classList.add('aberta','larga'); document.body.style.overflow='hidden';
-    document.getElementById('fechar').focus();
-  });
-  document.getElementById('verCartela').addEventListener('click',function(){
-    ultimo=this; nome.textContent='Exemplo da cartela de fidelidade';
-    fr.title='Exemplo da cartela de fidelidade'; fr.src='cartela-exemplo/';
-    jan.classList.add('aberta'); document.body.style.overflow='hidden';
-    document.getElementById('fechar').focus();
-  });
-  function fecha(){ jan.classList.remove('aberta','larga','cheia'); document.body.style.overflow=''; fr.removeAttribute('srcdoc'); fr.src='about:blank'; if(ultimo) ultimo.focus(); }
+  function fecha(){ jan.classList.remove('aberta','larga'); document.body.style.overflow=''; fr.src='about:blank'; if(ultimo) ultimo.focus(); }
   document.getElementById('fechar').addEventListener('click',fecha);
   addEventListener('keydown',function(e){ if(e.key==='Escape'&&jan.classList.contains('aberta')) fecha(); });
-
-  /* na loja: painel + impressora */
-  (function(){
-    var fila=document.getElementById('fila'), papel=document.getElementById('papel'); if(!fila||!papel) return;
-    var BASE=[
-      {o:'Mesa 2',i:['1x Mineiro Clássico','1x Coca-Cola lata']},
-      {o:'Balcão',i:['2x Cheese Salada'],obs:'para viagem'},
-      {o:'Mesa 4',i:['2x Uai Smash','1x Batata frita'],obs:'sem picles'},
-      {o:'Delivery',i:['1x Combo Clássico com Guaraná','1x Pudim de leite']},
-      {o:'Mesa 1',i:['1x Canastra Bacon','1x Suco de laranja']},
-      {o:'Balcão',i:['1x Brownie','1x Água mineral']}
-    ];
-    var n=21, min=40*1+19*60, k=0, lista=[], MAX=4;
-    var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function hr(m){ var h=Math.floor(m/60)%24, mm=m%60; return h+':'+(mm<10?'0':'')+mm; }
-    function e(t){ return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-    function novoPed(){ var b=BASE[k%BASE.length]; k++; var p={n:n++,o:b.o,i:b.i,obs:b.obs,h:hr(min)}; min+=2; return p; }
-    function cartao(p,pos,novo){ return '<li class="ped'+(novo?' novo':'')+'"><span class="pos">'+pos+'º</span><span><b>Pedido nº '+p.n+'</b><span class="orig">'+e(p.o)+'</span>'+(novo?'<span class="tag-novo">NOVO</span>':'')+'</span><span class="hr">'+p.h+'</span><span class="itens">'+p.i.map(e).join(' · ')+(p.obs?' <em>· Obs.: '+e(p.obs)+'</em>':'')+'</span></li>'; }
-    function desenha(){ fila.innerHTML=lista.map(function(p,x){ return cartao(p,x+1,x===lista.length-1); }).join(''); }
-    function comanda(p){ return '<div class="c">MINEIRO BURGER</div><hr><div class="c grande">PEDIDO Nº '+p.n+'</div><div class="c">'+e(p.o.toUpperCase())+' · '+p.h+'</div><hr>'+p.i.map(function(x){return '<div>'+e(x)+'</div>';}).join('')+(p.obs?'<div>Obs.: '+e(p.obs)+'</div>':'')+'<hr><div class="c">Bom preparo!</div>'; }
-    function imprime(p,ja){ papel.style.transition='none'; papel.classList.remove('fora'); papel.innerHTML=comanda(p); if(ja){ papel.classList.add('fora'); return; } void papel.offsetWidth; papel.style.transition=''; setTimeout(function(){ papel.classList.add('fora'); },60); }
-    for(var x=0;x<3;x++) lista.push(novoPed());
-    desenha(); imprime(lista[lista.length-1],true);
-    if(reduz) return;
-    var timer=null, visivel=false;
-    function passo(){
-      var p=novoPed(); lista.push(p);
-      if(lista.length>MAX){ var prim=fila.firstElementChild; if(prim) prim.classList.add('sai'); setTimeout(function(){ lista.shift(); desenha(); entra(); },400); } else { desenha(); entra(); }
-      function entra(){ var u=fila.lastElementChild; if(!u) return; u.classList.add('entra'); void u.offsetWidth; u.classList.remove('entra'); imprime(p); }
-    }
-    function liga(){ if(!timer) timer=setInterval(passo,5000); }
-    function desliga(){ clearInterval(timer); timer=null; }
-    if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ es.forEach(function(en){ visivel=en.isIntersecting; if(visivel&&!document.hidden) liga(); else desliga(); }); },{threshold:.2}).observe(fila); }
-    else liga();
-    document.addEventListener('visibilitychange',function(){ if(document.hidden) desliga(); else if(visivel) liga(); });
-  })();
-
-  /* mensal / anual */
-  document.querySelectorAll('[data-ciclo]').forEach(function(b){
-    b.addEventListener('click',function(){
-      var ano=b.dataset.ciclo==='ano';
-      document.querySelectorAll('[data-ciclo]').forEach(function(x){ x.setAttribute('aria-pressed',String(x===b)); });
-      document.querySelectorAll('.preco[data-mes]').forEach(function(p){ p.querySelector('b').textContent=p.dataset[ano?'ano':'mes']; p.querySelector('.per').textContent=ano?'/ano':'/mês'; });
-      document.querySelectorAll('.dia[data-mes]').forEach(function(p){ p.textContent=p.dataset[ano?'ano':'mes']; });
-    });
-  });
-
 })();
 </script>
 </body>
